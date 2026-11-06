@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '$lib/styles/app.css';
 	import { session } from '$lib/stores/session.svelte';
+	import { theme } from '$lib/stores/theme.svelte';
 
 	let { children } = $props();
 
@@ -9,6 +10,7 @@
 	// parpadearía en cada salto.
 	$effect(() => {
 		session.load();
+		theme.load();
 	});
 </script>
 

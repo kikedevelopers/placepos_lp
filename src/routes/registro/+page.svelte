@@ -246,7 +246,7 @@
 							<span
 								class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-colors duration-200 {rule.ok
 									? 'bg-mint/15'
-									: 'bg-white/[0.06]'}"
+									: 'bg-hair/[0.06]'}"
 							>
 								<Icon name="check" size={10} />
 							</span>

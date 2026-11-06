@@ -52,7 +52,7 @@
 		good: 'border-mint/40 bg-mint/10 text-mint',
 		warn: 'border-amber/40 bg-amber/10 text-amber',
 		bad: 'border-amber/50 bg-amber/15 text-amber',
-		neutral: 'border-line bg-white/[0.04] text-fg-muted'
+		neutral: 'border-line bg-hair/[0.04] text-fg-muted'
 	};
 
 	$effect(() => {
@@ -151,7 +151,7 @@
 				</p>
 				<a
 					href="{base}/panel"
-					class="text-fg mt-6 inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-white/[0.1]"
+					class="text-fg mt-6 inline-flex items-center gap-2 rounded-xl border border-hair/[0.12] bg-hair/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-hair/[0.1]"
 				>
 					Ir a mi cuenta
 					<Icon name="arrow" size={15} />
@@ -262,7 +262,7 @@
 						<button
 							type="button"
 							onclick={checkAgain}
-							class="text-fg inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-white/[0.1]"
+							class="text-fg inline-flex items-center gap-2 rounded-xl border border-hair/[0.12] bg-hair/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-hair/[0.1]"
 						>
 							<Icon name="refresh" size={15} />
 							Volver a consultar
@@ -270,7 +270,7 @@
 					{/if}
 					<a
 						href="{base}/panel"
-						class="text-fg inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-white/[0.1]"
+						class="text-fg inline-flex items-center gap-2 rounded-xl border border-hair/[0.12] bg-hair/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-hair/[0.1]"
 					>
 						Ir a mi cuenta
 					</a>

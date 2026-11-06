@@ -58,3 +58,25 @@ describe('el botón principal', () => {
         expect(SITE.ctaPrimary.toLowerCase()).not.toBe('empieza gratis');
     });
 });
+
+// ---------------------------------------------------------------------------
+// Plataformas: solo se ofrece lo que tiene instalador publicado.
+// ---------------------------------------------------------------------------
+
+describe('plataformas disponibles', () => {
+	it('solo hay descarga para Windows mientras macOS no esté publicado', () => {
+		expect(Object.keys(SITE.downloads)).toEqual(['windows']);
+		expect(SITE.downloads.windows).toMatch(/^https:\/\/.+\.exe$/);
+	});
+
+	it('macOS figura como próximamente, nunca como descarga', () => {
+		expect(SITE.upcomingPlatforms).toContain('macOS');
+		const links = Object.values(SITE.downloads).join(' ');
+		expect(links).not.toMatch(/\.dmg|mac/i);
+	});
+
+	it('el FAQ no promete la app de escritorio para macOS', () => {
+		expect(faqText).not.toMatch(/para Windows y macOS/i);
+		expect(faqText).toMatch(/macOS está en camino/);
+	});
+});

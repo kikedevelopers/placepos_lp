@@ -66,7 +66,7 @@
 				>
 					<div class="flex items-center gap-2">
 						<span
-							class="text-brand flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]"
+							class="text-brand border-hair/10 bg-hair/[0.04] flex h-8 w-8 items-center justify-center rounded-lg border"
 						>
 							<Icon name={stage.icon} size={15} />
 						</span>

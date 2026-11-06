@@ -30,7 +30,7 @@
 </script>
 
 <div class="relative min-h-screen">
-	<header class="glass sticky top-0 z-40 border-b border-white/[0.06]">
+	<header class="glass sticky top-0 z-40 border-b border-hair/[0.06]">
 		<div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
 			<a href="{base}/" class="shrink-0 transition-opacity duration-200 hover:opacity-80">
 				<Logo size={30} />
@@ -39,12 +39,12 @@
 			{#if session.isAuthenticated}
 				<nav
 					aria-label="Portal de tu cuenta"
-					class="relative grid grid-cols-2 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1"
+					class="relative grid grid-cols-2 rounded-xl border border-hair/[0.07] bg-hair/[0.03] p-1"
 				>
 					<!-- Indicador del tab activo: se traslada, no se redibuja. -->
 					<span
 						aria-hidden="true"
-						class="portal-tab-indicator pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg border border-white/[0.09] bg-white/[0.08]"
+						class="portal-tab-indicator pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg border border-hair/[0.09] bg-hair/[0.08]"
 						style="width:calc(50% - 4px);transform:translateX({active * 100}%)"
 					></span>
 					{#each TABS as tab, i (tab.href)}
@@ -66,7 +66,7 @@
 					type="button"
 					onclick={signOut}
 					aria-label="Cerrar sesión"
-					class="text-fg-muted hover:text-fg inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm transition-colors duration-200 hover:bg-white/5 sm:px-3"
+					class="text-fg-muted hover:text-fg inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm transition-colors duration-200 hover:bg-hair/5 sm:px-3"
 				>
 					<Icon name="logout" size={15} />
 					<span class="hidden sm:inline">Cerrar sesión</span>

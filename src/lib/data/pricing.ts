@@ -47,3 +47,30 @@ export interface Plan {
     /** La tarjeta a la que se quiere llevar al cliente: borde vivo y elevación. */
     highlighted: boolean;
 }
+
+// ---------------------------------------------------------------------------
+// Niveles (decisión del 6-nov-2026).
+//
+// Esencial es el ÚNICO que se compra en línea (Mensual/Anual de arriba, cobro
+// Wompi en pos_api). Facturador y Pro llevan facturación electrónica DIAN y el
+// agente de ventas, que activa el equipo de soporte: se COTIZAN. Publicar un
+// precio que el cobro no conoce sería una promesa que la app no cumple.
+// ---------------------------------------------------------------------------
+export type TierId = 'esencial' | 'facturador' | 'pro';
+
+export interface Tier {
+    id: TierId;
+    name: string;
+    /** Para quién es, en una línea. */
+    kicker: string;
+    /** `true` = precio publicado (Esencial); `false` = se cotiza. */
+    priced: boolean;
+    /** Lo que incluye además del nivel anterior. */
+    includes: string[];
+    /** Texto de la línea "todo lo de…" (null en el primer nivel). */
+    inherits: string | null;
+    cta: string;
+    /** Sello sobre la tarjeta destacada. */
+    badge?: string;
+    highlighted: boolean;
+}

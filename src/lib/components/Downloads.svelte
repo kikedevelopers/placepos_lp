@@ -1,90 +1,55 @@
 <script lang="ts">
+	import Particles from './landing/Particles.svelte';
+	import { base } from '$app/paths';
+	import Icon from './Icon.svelte';
 	import { reveal } from '$lib/actions/reveal';
-	import { parallax } from '$lib/actions/parallax';
-	import { tilt } from '$lib/actions/tilt';
 	import { SITE } from '$lib/data/site';
 	import { PRICING } from '$lib/data/pricing';
-	import { formatCop, monthlyEquivalent } from '$lib/utils/pricing';
-
-	// Mismo instalador que consume el auto-updater de PlacePos: el release action
-	// sobrescribe `placepos-latest-setup.exe` en cada publicación, así que el
-	// enlace nunca queda apuntando a una versión retirada del servidor.
-	const windowsInstaller = SITE.downloads.windows;
 </script>
 
-<section id="cta" class="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6">
+<!-- Cierre: el billete final. `#cta` es el destino de los correos de
+     activación y recuperación: no renombrar. -->
+<section id="cta" class="relative scroll-mt-20 pt-6 pb-24 sm:pb-32">
+	<div class="mx-auto max-w-7xl px-3 sm:px-6">
 		<div
-			class="reveal grain relative overflow-hidden rounded-[2rem] border border-white/[0.1] px-6 py-16 sm:px-12 sm:py-20"
-			style="background:linear-gradient(135deg,#0e0e1a,#14102a 55%,#0c1622)"
+			class="bg-note note-glow text-note-fg reveal relative overflow-hidden rounded-[32px] px-6 py-16 sm:px-14 sm:py-20"
 			use:reveal
 		>
-			<div class="bg-grid pointer-events-none absolute inset-0 opacity-50"></div>
-			<div class="pointer-events-none absolute inset-0">
-				<div class="absolute top-0 left-1/4" use:parallax={{ speed: 0.4 }}>
-					<div
-						class="orb animate-drift h-72 w-72"
-						style="background:radial-gradient(circle,#7c5cff,transparent 65%)"
-					></div>
-				</div>
-				<div class="absolute right-1/4 bottom-0" use:parallax={{ speed: 0.55 }}>
-					<div
-						class="orb h-72 w-72"
-						style="background:radial-gradient(circle,#22d3ee,transparent 65%);opacity:0.4"
-					></div>
-				</div>
-			</div>
-
+			<Particles tone="light" density={1} />
 			<div class="relative mx-auto max-w-3xl text-center">
-				<h2 class="text-3xl font-extrabold tracking-tight sm:text-5xl">
-					<span class="text-gradient-soft">Empieza a vender más</span><br />
-					<span class="text-gradient animate-gradient">hoy mismo</span>
+				<h2 class="denomination text-4xl font-extrabold sm:text-6xl">
+					Tu negocio, cuadrado desde hoy.
 				</h2>
-				<p class="text-fg-muted mx-auto mt-5 max-w-lg">
-					Descárgalo, créate la cuenta en dos minutos y úsalo {PRICING.trial_days} días gratis con tu
-					negocio real. Sin tarjeta.
+				<p class="text-note-muted mx-auto mt-5 max-w-xl text-[16.5px] leading-relaxed">
+					Crea tu cuenta, descarga PlacePos y empieza a vender en minutos. Si no es para ti, no
+					pagas nada.
 				</p>
-
-				<!-- Descarga -->
-				<div class="reveal mx-auto mt-10 grid max-w-sm gap-5" use:reveal={{ delay: 110 }}>
-					<!-- Descarga Windows -->
+				<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
 					<a
-						href={windowsInstaller}
-						use:tilt={{ max: 6, scale: 1.02 }}
-						class="group tilt-spot hover:border-brand/40 relative flex flex-col items-center overflow-hidden rounded-2xl border border-white/[0.1] bg-white/[0.03] p-8 text-center transition-[background-color,border-color] duration-300 hover:bg-white/[0.06]"
-						aria-label="Descargar PlacePos para Windows"
+						href="{base}/registro"
+						class="sheen bg-note-fg text-note inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
 					>
-						<span
-							class="text-fg flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] transition-transform duration-300 group-hover:scale-105"
-						>
-							<svg
-								width="28"
-								height="28"
-								viewBox="0 0 24 24"
-								fill="currentColor"
-								aria-hidden="true"
-							>
-								<path
-									d="M3 5.4 10.05 4.4v6.9H3V5.4zm0 13.2 7.05 1v-6.8H3v5.8zM11.1 19.75 21 21V12.3h-9.9v7.45zm0-15.5v7.05H21V3l-9.9 1.25z"
-								/>
-							</svg>
-						</span>
-
-						<h3 class="font-display text-fg mt-4 text-lg font-bold">Descarga para Windows</h3>
-						<p class="text-fg-faint mt-1 text-xs">Windows 10/11 · 64-bit</p>
-
-						<span
-							class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold text-white transition-transform duration-200 group-active:scale-[0.98]"
-							style="background:linear-gradient(135deg,#8b5cf6,#6366f1 55%,#22d3ee)"
-						>
-							Descargar gratis
-						</span>
+						{SITE.ctaPrimary}
+						<Icon name="arrow" size={16} stroke={2} />
 					</a>
 				</div>
-
-				<p class="reveal text-fg-faint mt-6 text-sm" use:reveal={{ delay: 170 }}>
-					Después de la prueba, desde {formatCop(monthlyEquivalent())} al mes ·
-					<a href="#precios" class="text-brand font-medium hover:underline">Ver planes</a>
+				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+					<a
+						href={SITE.downloads.windows}
+						class="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-white/[0.08] active:scale-[0.97]"
+					>
+						<Icon name="windows" size={16} /> Descargar para Windows
+					</a>
+					{#each SITE.upcomingPlatforms as platform (platform)}
+						<span
+							class="inline-flex h-11 cursor-default items-center gap-2 rounded-full border border-dashed border-white/15 px-5 text-sm font-semibold text-white/55"
+						>
+							<Icon name="apple" size={16} /> {platform} · próximamente
+						</span>
+					{/each}
+				</div>
+				<p class="serial text-note-muted mt-8 text-[10.5px]">
+					VÁLIDO POR {PRICING.trial_days} DÍAS · SIN TARJETA
 				</p>
 			</div>
 		</div>

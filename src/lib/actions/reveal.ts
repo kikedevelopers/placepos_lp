@@ -16,7 +16,7 @@ interface RevealOptions {
 	once?: boolean;
 }
 
-export function reveal(node: HTMLElement, options: RevealOptions = {}) {
+export function reveal(node: HTMLElement | SVGElement, options: RevealOptions = {}) {
 	const { delay = 0, threshold = 0.15, once = true } = options;
 
 	const prefersReduced =

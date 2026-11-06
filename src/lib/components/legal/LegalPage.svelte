@@ -33,7 +33,7 @@
 	<meta property="og:locale" content="es_CO" />
 </svelte:head>
 
-<header class="glass fixed inset-x-0 top-0 z-50 border-b border-white/[0.06]">
+<header class="glass border-hair/[0.06] fixed inset-x-0 top-0 z-50 border-b">
 	<div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
 		<div class="flex items-center gap-3">
 			<Logo />
@@ -58,10 +58,7 @@
 	</h1>
 	<p class="text-fg-muted mt-4 text-base text-pretty">{doc.summary}</p>
 
-	<nav
-		aria-label="Contenido"
-		class="mt-8 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5"
-	>
+	<nav aria-label="Contenido" class="border-hair/[0.07] bg-hair/[0.02] mt-8 rounded-2xl border p-5">
 		<p class="text-fg text-sm font-semibold">Contenido</p>
 		<ol class="mt-3 grid gap-1.5 sm:grid-cols-2">
 			{#each doc.sections as section (section.id)}
@@ -97,7 +94,7 @@
 		{/each}
 	</div>
 
-	<aside class="mt-14 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
+	<aside class="border-hair/[0.07] bg-hair/[0.02] mt-14 rounded-2xl border p-5">
 		<p class="text-fg text-sm font-semibold">Contacto</p>
 		<p class="text-fg-muted mt-2 text-sm">
 			{LEGAL_ENTITY.name} · NIT {LEGAL_ENTITY.nit} · {LEGAL_ENTITY.city}
@@ -108,7 +105,7 @@
 		>
 			{LEGAL_ENTITY.email}
 		</a>
-		<div class="mt-4 flex flex-wrap gap-4 border-t border-white/[0.06] pt-4">
+		<div class="border-hair/[0.06] mt-4 flex flex-wrap gap-4 border-t pt-4">
 			{#each others as other (other.slug)}
 				<a
 					href="{base}/{other.slug}"

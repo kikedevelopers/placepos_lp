@@ -23,7 +23,7 @@
 	<div
 		class="rounded-2xl border border-zinc-200/70 bg-white p-2 shadow-[0_1px_2px_rgba(24,24,40,0.04),0_18px_40px_-28px_rgba(24,24,40,0.18)]"
 	>
-		<p class="px-3 pb-2 pt-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
+		<p class="px-3 pt-1.5 pb-2 text-[11px] font-semibold tracking-[0.16em] text-zinc-400 uppercase">
 			Categorías
 		</p>
 		<nav aria-label="Categorías" class="space-y-0.5">
@@ -37,7 +37,7 @@
 				<Icon
 					name="layers"
 					size={15}
-					class={active === '' ? 'text-white' : 'text-zinc-400 group-hover:text-brand'}
+					class={active === '' ? 'text-white' : 'group-hover:text-brand text-zinc-400'}
 				/>
 				<span class="flex-1 truncate">Todos</span>
 				<span class="count" class:count-on={active === ''}>{total}</span>
@@ -53,11 +53,10 @@
 					<Icon
 						name="tag"
 						size={15}
-						class={active === group.anchor ? 'text-white' : 'text-zinc-400 group-hover:text-brand'}
+						class={active === group.anchor ? 'text-white' : 'group-hover:text-brand text-zinc-400'}
 					/>
 					<span class="flex-1 truncate">{group.category}</span>
-					<span class="count" class:count-on={active === group.anchor}
-						>{group.products.length}</span
+					<span class="count" class:count-on={active === group.anchor}>{group.products.length}</span
 					>
 				</button>
 			{/each}
@@ -69,12 +68,7 @@
 		aria-label="Categorías"
 		class="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-0.5 sm:-mx-8 sm:px-8"
 	>
-		<button
-			type="button"
-			onclick={() => onselect('')}
-			class="chip"
-			class:chip-on={active === ''}
-		>
+		<button type="button" onclick={() => onselect('')} class="chip" class:chip-on={active === ''}>
 			Todos <span class="chip-count">{total}</span>
 		</button>
 		{#each groups as group (group.anchor)}

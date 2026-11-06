@@ -51,7 +51,7 @@
 		good: 'border-mint/30 bg-mint/10 text-mint',
 		warn: 'border-amber/30 bg-amber/10 text-amber',
 		bad: 'border-amber/40 bg-amber/15 text-amber',
-		neutral: 'border-line bg-white/[0.04] text-fg-faint'
+		neutral: 'border-line bg-hair/[0.04] text-fg-faint'
 	};
 
 	const summary = $derived(payments ? summarizePayments(payments) : null);
@@ -161,12 +161,12 @@
 		<!-- Esqueleto con la forma real de la lista: nada salta al llegar los datos. -->
 		<div class="mt-10 space-y-3" aria-live="polite" aria-label="Cargando tus pagos">
 			<div class="bg-surface/40 h-[76px] animate-pulse rounded-2xl"></div>
-			<div class="card-hairline bg-surface/30 divide-y divide-white/[0.05] rounded-2xl">
+			<div class="card-hairline bg-surface/30 divide-y divide-hair/[0.05] rounded-2xl">
 				{#each [0, 1, 2] as row (row)}
 					<div class="flex items-center gap-4 px-5 py-4">
-						<span class="h-9 w-9 animate-pulse rounded-full bg-white/[0.05]"></span>
-						<span class="h-3 flex-1 animate-pulse rounded bg-white/[0.05]"></span>
-						<span class="h-3 w-20 animate-pulse rounded bg-white/[0.05]"></span>
+						<span class="h-9 w-9 animate-pulse rounded-full bg-hair/[0.05]"></span>
+						<span class="h-3 flex-1 animate-pulse rounded bg-hair/[0.05]"></span>
+						<span class="h-3 w-20 animate-pulse rounded bg-hair/[0.05]"></span>
 					</div>
 				{/each}
 			</div>
@@ -186,7 +186,7 @@
 	{:else if payments && payments.length === 0}
 		<div class="card-hairline bg-surface/30 mt-10 rounded-3xl px-6 py-14 text-center">
 			<span
-				class="text-fg-faint mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.03]"
+				class="text-fg-faint mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-hair/[0.08] bg-hair/[0.03]"
 			>
 				<Icon name="receipt" size={22} />
 			</span>
@@ -206,7 +206,7 @@
 	{:else if payments && summary}
 		<!-- Resumen: un renglón de libro contable, no un tablero. -->
 		<dl
-			class="card-hairline bg-surface/40 mt-10 grid grid-cols-1 divide-y divide-white/[0.06] rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+			class="card-hairline bg-surface/40 mt-10 grid grid-cols-1 divide-y divide-hair/[0.06] rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0"
 		>
 			<div class="px-5 py-4">
 				<dt class="text-fg-faint text-xs">Total pagado</dt>
@@ -239,11 +239,11 @@
 		<div
 			role="tablist"
 			aria-label="Filtrar pagos"
-			class="relative mt-8 inline-grid grid-cols-3 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1"
+			class="relative mt-8 inline-grid grid-cols-3 rounded-xl border border-hair/[0.07] bg-hair/[0.03] p-1"
 		>
 			<span
 				aria-hidden="true"
-				class="segment-indicator pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg border border-white/[0.09] bg-white/[0.08]"
+				class="segment-indicator pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg border border-hair/[0.09] bg-hair/[0.08]"
 				style="width:calc((100% - 8px) / 3);transform:translateX({activeFilter * 100}%)"
 			></span>
 			{#each FILTERS as option (option.id)}
@@ -273,7 +273,7 @@
 							{group.label}
 						</h2>
 						<ul
-							class="card-hairline bg-surface/40 mt-2.5 divide-y divide-white/[0.06] overflow-hidden rounded-2xl"
+							class="card-hairline bg-surface/40 mt-2.5 divide-y divide-hair/[0.06] overflow-hidden rounded-2xl"
 						>
 							{#each group.payments as payment (payment.reference)}
 								{@const pv = describePayment(payment)}
@@ -284,7 +284,7 @@
 										onclick={() => toggle(payment.reference)}
 										aria-expanded={open}
 										aria-controls="detalle-{payment.reference}"
-										class="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors duration-200 hover:bg-white/[0.025] sm:px-5"
+										class="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors duration-200 hover:bg-hair/[0.025] sm:px-5"
 									>
 										<span
 											class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border {toneDot[
@@ -329,7 +329,7 @@
 									>
 										<div class="overflow-hidden">
 											<div
-												class="border-t border-white/[0.05] px-4 pt-4 pb-5 sm:px-5 sm:pl-[4.25rem]"
+												class="border-t border-hair/[0.05] px-4 pt-4 pb-5 sm:px-5 sm:pl-[4.25rem]"
 											>
 												<p class="text-fg-muted text-sm leading-relaxed">{pv.detail}</p>
 
@@ -372,7 +372,7 @@
 																		type="button"
 																		onclick={() => copy(id.value as string)}
 																		aria-label="Copiar {id.label.toLowerCase()}"
-																		class="text-fg-faint hover:text-fg inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-[color,background-color,transform] duration-150 hover:bg-white/[0.06] active:scale-[0.94]"
+																		class="text-fg-faint hover:text-fg inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-[color,background-color,transform] duration-150 hover:bg-hair/[0.06] active:scale-[0.94]"
 																	>
 																		<Icon
 																			name={copied === id.value ? 'check' : 'copy'}
@@ -399,7 +399,7 @@
 														{/if}
 														<a
 															href="{base}/panel/pago?ref={payment.reference}"
-															class="text-fg-muted hover:text-fg inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] px-4 py-2 text-sm font-medium transition-colors duration-200 hover:bg-white/[0.04]"
+															class="text-fg-muted hover:text-fg inline-flex items-center gap-1.5 rounded-xl border border-hair/[0.1] px-4 py-2 text-sm font-medium transition-colors duration-200 hover:bg-hair/[0.04]"
 														>
 															{pv.can_retry ? 'Ver y reintentar' : 'Consultar estado'}
 															<Icon name="arrow" size={13} />

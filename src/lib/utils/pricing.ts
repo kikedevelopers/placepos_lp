@@ -1,4 +1,4 @@
-import { PRICING, type Plan } from '$lib/data/pricing';
+import { PRICING, type Plan, type Tier, type TierId } from '$lib/data/pricing';
 
 // ---------------------------------------------------------------------------
 // Aritmética de los planes.
@@ -108,3 +108,73 @@ export const buildPlans = (): Plan[] => [
         highlighted: true
     }
 ];
+
+// ---------------------------------------------------------------------------
+// Los tres niveles.
+//
+// Cada nivel incluye el anterior: la tarjeta solo enumera lo que SUMA, con una
+// línea "Todo lo de …" arriba, para que la comparación se lea de un vistazo.
+// ---------------------------------------------------------------------------
+/** CTA de la prueba: lo mismo que promete el botón principal del sitio. */
+const SITE_CTA_TRIAL = `Pruébalo ${PRICING.trial_days} días gratis`;
+
+export const buildTiers = (): Tier[] => [
+    {
+        id: 'esencial',
+        name: 'Esencial',
+        kicker: 'Todo el ERP para vender y controlar tu negocio',
+        priced: true,
+        inherits: null,
+        includes: [
+            'Punto de venta, inventario y compras',
+            'Gastos, tesorería y cierre de caja',
+            'Clientes, créditos y abonos',
+            'Informes y finanzas en tiempo real',
+            'Usuarios, roles y productos sin límite',
+            'App de escritorio + informes en la web'
+        ],
+        cta: SITE_CTA_TRIAL,
+        highlighted: false
+    },
+    {
+        id: 'facturador',
+        name: 'Facturador',
+        kicker: 'Para el negocio que factura ante la DIAN',
+        priced: false,
+        inherits: 'Todo lo de Esencial',
+        includes: [
+            'Factura electrónica de venta desde el mismo ticket',
+            'Notas crédito y débito validadas por la DIAN',
+            'Ticket impreso con QR y CUFE',
+            'Te acompañamos en la habilitación ante la DIAN'
+        ],
+        cta: 'Cotizar Facturador',
+        highlighted: false
+    },
+    {
+        id: 'pro',
+        name: 'Pro',
+        kicker: 'Factura y vende también mientras duermes',
+        priced: false,
+        inherits: 'Todo lo de Facturador',
+        includes: [
+            'Agente de ventas con IA en WhatsApp y Telegram',
+            'Responde con tu inventario y precios reales',
+            'Arma el pedido y te avisa al instante',
+            'Lleva el pedido al punto de venta en un clic'
+        ],
+        cta: 'Cotizar Pro',
+        badge: 'La solución completa',
+        highlighted: true
+    }
+];
+
+/** Correo de ventas para los niveles que se cotizan (asunto con el nivel). */
+export const quoteHref = (email: string, tier: TierId): string => {
+    const name = tier === 'pro' ? 'Pro' : tier === 'facturador' ? 'Facturador' : 'Esencial';
+    const subject = encodeURIComponent(`Cotización plan ${name} — PlacePos`);
+    const body = encodeURIComponent(
+        `Hola, quiero cotizar el plan ${name} de PlacePos.\n\nNegocio:\nCiudad:\nNúmero de sucursales:\n`
+    );
+    return `mailto:${email}?subject=${subject}&body=${body}`;
+};

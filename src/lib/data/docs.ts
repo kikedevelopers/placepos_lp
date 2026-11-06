@@ -67,6 +67,26 @@ export const DOC_MODULES: DocModule[] = [
 			{
 				title: 'Sigue vendiendo sin internet',
 				desc: 'Si se cae la red, la venta se guarda en cola y se sincroniza sola al volver. Nunca cobra dos veces la misma venta.'
+			},
+			{
+				title: 'IVA discriminado (modo facturador)',
+				desc: 'Si tu negocio factura electrónicamente, el buscador, el configurador y el carrito muestran el precio sin IVA, el IVA de cada producto y el total por tarifa (19 %, 5 %…), con las mismas cifras que irán en la factura.'
+			},
+			{
+				title: 'Un producto, una línea',
+				desc: 'Si vuelves a abrir un producto que ya está en el carrito, lo editas en su misma línea en vez de duplicarlo. El lector sí suma +1 en cada disparo.'
+			},
+			{
+				title: 'Compartir un pedido',
+				desc: 'El dueño o un administrador asigna un pedido a otro empleado para que lo aliste. Lo ve en su lista, pero la venta sigue contando para quien la hizo.'
+			},
+			{
+				title: 'Préstamo de mercancía a un tercero',
+				desc: 'Solo el dueño, si lo activa: entrega mercancía a alguien sin cobrarla. Descuenta stock pero no entra plata ni cuenta como venta en los informes.'
+			},
+			{
+				title: 'Barra de cuota del día',
+				desc: 'Opcional: en la barra del POS, un semáforo con lo que llevas de ganancia hoy contra tu cuota diaria. Solo la ven los administradores.'
 			}
 		],
 		concepts: [
@@ -168,6 +188,18 @@ export const DOC_MODULES: DocModule[] = [
 			{
 				title: 'Exportar el listado',
 				desc: 'Te llevas tus clientes a una hoja con los campos que elijas.'
+			},
+			{
+				title: 'Categorías de cliente',
+				desc: 'Agrupa clientes (por ejemplo «Redes sociales» o «Pueblos») y filtra el listado por categoría.'
+			},
+			{
+				title: 'Cargar el RUT con Place',
+				desc: 'Arrastra el RUT del cliente (foto o PDF) y Place llena los datos tributarios del formulario. Revisas, corriges si hace falta y guardas; también puedes deshacer.'
+			},
+			{
+				title: 'Puntos del cliente',
+				desc: 'Si activas el sistema de puntos, cada compra acumula y el saldo sale en el ticket.'
 			}
 		],
 		concepts: [
@@ -677,6 +709,22 @@ export const DOC_MODULES: DocModule[] = [
 			{
 				title: 'Análisis de clientes',
 				desc: 'Quién compra seguido, quién gasta más y quién se está perdiendo, según hace cuánto no vuelve.'
+			},
+			{
+				title: 'Patrimonio',
+				desc: 'Una foto de hoy: lo que tienes (caja, bancos, inventario, lo que te deben) menos lo que debes. Activos − pasivos = patrimonio.'
+			},
+			{
+				title: 'Ventas sin factura',
+				desc: 'Para negocios facturadores: las ventas del día que aún no tienen factura electrónica y lo que está pendiente ante la DIAN, con su contador en el menú.'
+			},
+			{
+				title: 'Agente',
+				desc: 'Los pedidos que cerró el agente de ventas, en tiempo real, para tomarlos o descartarlos.'
+			},
+			{
+				title: 'Resumen por sucursal',
+				desc: 'Si tienes sucursales, el dueño ve el cierre del día de cada una y el consolidado de todas.'
 			}
 		],
 		concepts: [
@@ -911,6 +959,18 @@ export const DOC_MODULES: DocModule[] = [
 			{
 				title: 'Tema y cuenta',
 				desc: 'Apariencia clara u oscura, tus datos, tu contraseña y el estado de tu suscripción.'
+			},
+			{
+				title: 'Facturación electrónica',
+				desc: 'Solo el dueño, con la facturación activa: mantiene los datos del emisor, el software DIAN, el certificado digital y las resoluciones de numeración.'
+			},
+			{
+				title: 'Tickets: espacios a mano',
+				desc: 'Agrega al ticket impreso renglones de «Observaciones» y una línea de «Firma», y elige en qué tipos de ticket salen (ventas, pedidos o créditos).'
+			},
+			{
+				title: 'Catálogo público',
+				desc: 'Activa tu catálogo web y elige su dirección para compartirlo con tus clientes.'
 			}
 		],
 		concepts: [
@@ -940,15 +1000,341 @@ export const DOC_MODULES: DocModule[] = [
 				desc: 'la meta del mes y si los pedidos cuentan como ingreso se definen aquí.'
 			}
 		]
+	},
+	// ─────────────────────────────────────────────── Facturación electrónica
+	{
+		id: 'facturacion',
+		icon: 'file',
+		kicker: 'Facturar',
+		title: 'Facturación electrónica DIAN',
+		summary:
+			'Si tu negocio es facturador electrónico, la factura de venta sale del mismo ticket del POS y la DIAN la valida en segundos. Cuando editas o anulas una venta facturada, las notas crédito y débito quedan listas para enviar. Todo con las cifras que ya calculó el sistema, sin volver a digitar.',
+		capabilities: [
+			{
+				title: 'Facturar desde el ticket',
+				desc: 'En el visor del ticket, la pestaña «Factura electrónica» muestra si la venta se puede facturar y la emite con un clic, a nombre del cliente o del consumidor final.'
+			},
+			{
+				title: 'Revisión antes de enviar',
+				desc: 'Antes de salir hacia la DIAN se revisan el emisor, la venta, el cliente y cada producto (tarifa de IVA, valores). Si falta algo, te dice exactamente qué y dónde corregirlo.'
+			},
+			{
+				title: 'Ventas de contado y a crédito',
+				desc: 'Las ventas a crédito se facturan con forma de pago crédito y su fecha de vencimiento. Eliges el medio de pago DIAN (efectivo, transferencia, tarjeta…).'
+			},
+			{
+				title: 'Notas crédito y débito',
+				desc: 'Editar o anular una venta facturada genera la nota correspondiente. Nunca se envía sola: la revisas y la aceptas desde la misma pestaña.'
+			},
+			{
+				title: 'Ticket con QR y CUFE',
+				desc: 'El ticket impreso y el PDF llevan la representación gráfica: número de factura, QR de consulta, CUFE (o CUDE en las notas), resolución, forma de pago y datos del software.'
+			},
+			{
+				title: 'Reintentos sin duplicar',
+				desc: 'Si la DIAN no responde, se reenvía el MISMO documento con el mismo número. Puedes consultar el estado real en la DIAN antes de volver a intentar.'
+			},
+			{
+				title: 'Correo al cliente',
+				desc: 'Al facturar a un cliente identificado, el XML y el PDF le llegan a su correo.'
+			},
+			{
+				title: 'Nada se queda sin facturar',
+				desc: 'Informes → «Ventas sin factura» y el contador del menú muestran lo que falta emitir hoy y lo que quedó pendiente ante la DIAN.'
+			}
+		],
+		concepts: [
+			{
+				term: 'Responsabilidad tributaria',
+				desc: 'Sale del régimen de IVA configurado: Responsable de IVA viaja como «01 – IVA» y No responsable como «ZZ – No aplica». Si el régimen no está definido, el sistema no factura y te pide definirlo; nunca lo inventa.'
+			},
+			{
+				term: 'El IVA cuadra al peso',
+				desc: 'El precio de venta incluye el IVA. PlacePos separa la base y el impuesto de cada línea de forma que la suma da exactamente lo que cobraste.',
+				example: 'Vendes en $11.900 con IVA 19 %.\nBase $10.000 + IVA $1.900 = $11.900.'
+			},
+			{
+				term: 'Exento y excluido',
+				desc: 'Un producto exento se factura con IVA del 0 %; uno excluido no lleva IVA. Si un producto no tiene tarifa definida, se trata como exento.'
+			},
+			{
+				term: 'Habilitación y producción',
+				desc: 'Primero se factura en el ambiente de habilitación de la DIAN (sin validez fiscal) para pasar el set de pruebas; después se pasa a producción. Ese paso lo hace el equipo de soporte contigo.'
+			}
+		],
+		relations: [
+			{ to: 'pos', desc: 'la factura nace del ticket que cobraste en el punto de venta.' },
+			{ to: 'clientes', desc: 'los datos tributarios del cliente (documento, régimen, correo) van en la factura.' },
+			{ to: 'informes', desc: '«Ventas sin factura» vigila que ninguna venta se quede sin documento.' },
+			{ to: 'configuracion', desc: 'el dueño mantiene emisor, software, certificado y resoluciones.' }
+		],
+		flow: [
+			'Cobras la venta en el POS.',
+			'Abres el ticket y entras a la pestaña «Factura electrónica».',
+			'Revisas la validación previa y emites.',
+			'La DIAN la acepta: el ticket queda con su número, QR y CUFE.',
+			'Si después editas o anulas, envías la nota crédito o débito desde la misma pestaña.'
+		]
+	},
+
+	// ──────────────────────────────────────────────────── Agente de ventas
+	{
+		id: 'agente',
+		icon: 'message',
+		kicker: 'Vender por chat',
+		title: 'Agente de ventas',
+		summary:
+			'Un vendedor con IA que atiende a tus clientes por WhatsApp y Telegram con el nombre de tu negocio. Consulta tu inventario y tus precios reales, arma el pedido completo y te lo pasa en vivo para que lo cobres en el POS.',
+		capabilities: [
+			{
+				title: 'Atiende tus chats',
+				desc: 'Responde a cualquier hora en WhatsApp y Telegram, con el tono y la personalidad que configures.'
+			},
+			{
+				title: 'Vende con tu inventario',
+				desc: 'Busca productos, da precios de lista y existencias. Nunca ve ni comparte tus costos ni tus márgenes.'
+			},
+			{
+				title: 'Pedido exacto',
+				desc: 'Confirma cantidades enteras, precio, datos de entrega y forma de pago con el cliente antes de cerrar.'
+			},
+			{
+				title: 'Pedidos en vivo',
+				desc: 'Cada pedido llega a Informes → Agente en tiempo real, con aviso en la campana y del sistema operativo.'
+			},
+			{
+				title: 'Llevar al POS',
+				desc: 'Tomas el pedido y lo llevas al punto de venta para cobrarlo como cualquier venta, o lo descartas.'
+			},
+			{
+				title: 'Filtro contra bromistas',
+				desc: 'Si alguien solo quiere pasar el rato, el agente deja de responderle tras un límite que tú defines.'
+			},
+			{
+				title: 'Saludar a tus clientes',
+				desc: 'Desde Informes → Clientes, el agente prepara un saludo según lo último que compró cada cliente para que lo envíes.'
+			}
+		],
+		concepts: [
+			{
+				term: 'El agente no cobra ni descuenta stock',
+				desc: 'Arma el pedido y te avisa; la venta nace cuando tú lo llevas al POS y lo cobras. Así nada se mueve sin que lo veas.'
+			},
+			{
+				term: 'Quién lo activa',
+				desc: 'El agente se habilita por negocio con el equipo de PlacePos (plan Pro). Luego lo configuras en Configuraciones → Asistente de ventas.'
+			}
+		],
+		relations: [
+			{ to: 'inventario', desc: 'responde con los productos, precios y existencias del catálogo.' },
+			{ to: 'pos', desc: 'el pedido se cobra en el punto de venta como cualquier venta.' },
+			{ to: 'notificaciones', desc: 'cada pedido llega como aviso en vivo.' }
+		],
+		flow: [
+			'El cliente escribe por WhatsApp o Telegram.',
+			'El agente consulta tu inventario y arma el pedido.',
+			'Te llega el aviso «Nuevo pedido del agente».',
+			'Lo llevas al POS y lo cobras.'
+		]
+	},
+
+	// ─────────────────────────────────────────────────────────── Place (IA)
+	{
+		id: 'place',
+		icon: 'sparkles',
+		kicker: 'Entender',
+		title: 'Place, tu asistente con IA',
+		summary:
+			'Place conoce los datos de tu negocio y te responde en lenguaje simple: cómo vas hoy, qué se vende más, quién te debe. También puede preparar algunas operaciones por ti, y siempre te pide confirmación antes de hacerlas.',
+		capabilities: [
+			{
+				title: 'Preguntas sobre tu negocio',
+				desc: '«¿Cuánto vendí esta semana?», «¿qué productos se están quedando?». Responde solo con los datos de tu negocio y según tus permisos.'
+			},
+			{
+				title: 'Registrar gastos',
+				desc: 'Le dices el gasto y Place lo prepara; te pregunta de qué caja, banco o billetera sale y solo lo registra con tu «sí».'
+			},
+			{
+				title: 'Pedidos por cobrar',
+				desc: 'Le dictas un pedido y lo deja listo en el POS como pedido por cobrar, con los precios de tu lista.'
+			},
+			{
+				title: 'Compras desde la foto de la factura',
+				desc: 'Le mandas la foto o el PDF de la factura del proveedor, la cruza con tu catálogo, te pregunta lo dudoso y registra la compra al confirmar.'
+			},
+			{
+				title: 'Mover saldos',
+				desc: 'Solo el dueño: traslados entre cajas, bancos y billeteras, y corrección de un saldo, siempre con confirmación.'
+			},
+			{
+				title: 'Varias sucursales',
+				desc: 'Si eres dueño de varias sedes, le puedes preguntar por cualquiera de ellas.'
+			}
+		],
+		concepts: [
+			{
+				term: 'Nada pasa sin tu «sí»',
+				desc: 'Las operaciones que escriben (gastos, compras, pedidos, saldos) quedan pendientes hasta que confirmas en un mensaje aparte.'
+			},
+			{
+				term: 'Créditos de Place',
+				desc: 'Cada negocio tiene un número de preguntas al día. El contador te dice cuántas te quedan.'
+			}
+		],
+		relations: [
+			{ to: 'informes', desc: 'responde con las mismas cifras de tus informes.' },
+			{ to: 'gastos', desc: 'puede registrar gastos variables.' },
+			{ to: 'compras', desc: 'registra compras a partir de la factura del proveedor.' },
+			{ to: 'clientes', desc: 'lee el RUT del cliente para llenar su ficha.' }
+		]
+	},
+
+	// ─────────────────────────────────────────────────────────── Sucursales
+	{
+		id: 'sucursales',
+		icon: 'building',
+		kicker: 'Crecer',
+		title: 'Sucursales',
+		summary:
+			'Un mismo dueño maneja varios negocios desde una sola cuenta. Cada sucursal tiene su inventario, sus ventas, sus clientes y su caja, y el dueño ve el resumen consolidado cuando lo necesita.',
+		capabilities: [
+			{
+				title: 'Cambiar de sucursal',
+				desc: 'Desde el selector del menú pasas de una sede a otra sin cerrar sesión.'
+			},
+			{
+				title: 'Resumen consolidado',
+				desc: 'En el inicio y en Informes, el dueño ve ventas, ganancia y gastos de cada sucursal y el total.'
+			},
+			{
+				title: 'Compartir o clonar productos',
+				desc: 'Comparte el catálogo con una sucursal (mismo stock) o clónalo para que lo maneje por separado.'
+			},
+			{
+				title: 'Mover saldo al negocio principal',
+				desc: 'Traslada dinero de la caja de una sucursal al negocio principal, con su salida y su entrada registradas.'
+			}
+		],
+		concepts: [
+			{
+				term: 'Una suscripción para todas',
+				desc: 'La vigencia la lleva el negocio principal. Cada sucursal adicional se cotiza aparte.'
+			},
+			{
+				term: 'Datos aislados',
+				desc: 'Lo de una sede no se mezcla con otra: cada una cuadra su propia caja e inventario.'
+			}
+		],
+		relations: [
+			{ to: 'tesoreria', desc: 'cada sucursal tiene sus propias cajas y bancos.' },
+			{ to: 'informes', desc: 'el dueño ve el consolidado de todas.' },
+			{ to: 'inventario', desc: 'los productos se pueden compartir o clonar entre sedes.' }
+		]
+	},
+
+	// ─────────────────────────────────────────────────────── Modo restaurante
+	{
+		id: 'restaurante',
+		icon: 'utensils',
+		kicker: 'Vender',
+		title: 'Modo restaurante',
+		summary:
+			'Para restaurantes, bares y cafés, el punto de venta trabaja por mesas y salones, manda los pedidos a la cocina como comandas y puede imprimir un turno para llamar a cada cliente.',
+		capabilities: [
+			{
+				title: 'Salones y mesas',
+				desc: 'Organizas tu local en salones y mesas y tomas cada pedido en la mesa que corresponde.'
+			},
+			{
+				title: 'Comandas del día',
+				desc: 'La cocina ve los pedidos del día, con el tiempo de espera de cada uno. Las que ya salieron se pueden ocultar.'
+			},
+			{
+				title: 'Turnos',
+				desc: 'Al enviar un pedido se le asigna un turno (del 1 al número que definas) y se imprime en grande para llamar al cliente.'
+			}
+		],
+		concepts: [
+			{
+				term: 'Un modo por negocio',
+				desc: 'Cada negocio (o sucursal) trabaja en modo tienda o en modo restaurante; lo activa el equipo de PlacePos.'
+			}
+		],
+		relations: [
+			{ to: 'pos', desc: 'comparte la caja, los cobros y los informes del punto de venta.' },
+			{ to: 'inventario', desc: 'los platos y productos salen del mismo catálogo.' }
+		]
+	},
+
+	// ──────────────────────────────────────────────────────── Catálogo público
+	{
+		id: 'catalogo',
+		icon: 'tag',
+		kicker: 'Conectar',
+		title: 'Catálogo público',
+		summary:
+			'Una página web con tus productos y precios de venta para compartir con tus clientes por WhatsApp o redes. Nunca muestra costos, ganancias ni existencias.',
+		capabilities: [
+			{
+				title: 'Tu propia dirección',
+				desc: 'Eliges el nombre del enlace (por ejemplo, tu-negocio) y lo activas o desactivas cuando quieras.'
+			},
+			{
+				title: 'Categorías visibles',
+				desc: 'Escoges qué categorías aparecen; las demás quedan ocultas del catálogo.'
+			},
+			{
+				title: 'Fotos y descripción',
+				desc: 'Cada producto se ve con su foto, su descripción y su precio de venta.'
+			}
+		],
+		relations: [
+			{ to: 'inventario', desc: 'muestra los productos, fotos y precios del catálogo.' },
+			{ to: 'configuracion', desc: 'se activa desde Configuraciones → Catálogo.' }
+		]
+	},
+
+	// ───────────────────────────────────────────────────────── Notificaciones
+	{
+		id: 'notificaciones',
+		icon: 'bell',
+		kicker: 'Conectar',
+		title: 'Notificaciones',
+		summary:
+			'La campana del menú reúne lo importante que pasa en tu negocio mientras trabajas, y te avisa también con una notificación del sistema.',
+		capabilities: [
+			{
+				title: 'Panel de avisos',
+				desc: 'Un panel lateral con filtros «Sin leer / Todas» y por categoría (pedidos, gastos, clientes).'
+			},
+			{
+				title: 'Pedidos del agente',
+				desc: 'Cada pedido nuevo, cambio o cancelación del agente de ventas llega al instante.'
+			},
+			{
+				title: 'Avisos del sistema',
+				desc: 'También en el centro de notificaciones de Windows, aunque estés en otra ventana.'
+			},
+			{
+				title: 'Alertas por correo',
+				desc: 'Opcional: cada día, si hay créditos que vencen hoy, te llega un correo con el detalle en PDF.'
+			}
+		],
+		relations: [
+			{ to: 'agente', desc: 'los pedidos del agente llegan como aviso.' },
+			{ to: 'clientes', desc: 'los créditos que vencen generan la alerta por correo.' }
+		]
 	}
 ];
 
 /** Índice lateral: agrupa los módulos por el momento del negocio en que los usas. */
 export const DOC_GROUPS: DocGroup[] = [
-	{ title: 'Vender', moduleIds: ['pos', 'clientes', 'domicilios'] },
+	{ title: 'Vender', moduleIds: ['pos', 'clientes', 'domicilios', 'restaurante'] },
+	{ title: 'Facturar y vender por chat', moduleIds: ['facturacion', 'agente'] },
 	{ title: 'Abastecer', moduleIds: ['inventario', 'compras'] },
 	{ title: 'Tu dinero', moduleIds: ['tesoreria', 'gastos'] },
-	{ title: 'Entender', moduleIds: ['informes'] },
-	{ title: 'Conectar', moduleIds: ['whatsapp'] },
-	{ title: 'Tu equipo', moduleIds: ['equipo', 'configuracion'] }
+	{ title: 'Entender', moduleIds: ['informes', 'place'] },
+	{ title: 'Conectar', moduleIds: ['whatsapp', 'notificaciones', 'catalogo'] },
+	{ title: 'Tu equipo', moduleIds: ['equipo', 'sucursales', 'configuracion'] }
 ];

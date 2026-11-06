@@ -1,61 +1,70 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
 	import { reveal } from '$lib/actions/reveal';
-	import { FAQ } from '$lib/data/site';
+	import { FAQ, SITE } from '$lib/data/site';
 
-	let openIndex = $state<number | null>(0);
-	const toggle = (i: number) => (openIndex = openIndex === i ? null : i);
+	let open = $state<number | null>(0);
 </script>
 
-<section id="faq" class="relative scroll-mt-24 py-20 sm:py-28">
-	<div class="mx-auto max-w-3xl px-4 sm:px-6">
-		<div class="text-center">
-			<span
-				class="reveal inline-block rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand"
-				use:reveal
-			>
-				Preguntas frecuentes
-			</span>
-			<h2 class="reveal mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl" use:reveal={{ delay: 80 }}>
-				<span class="text-gradient-soft">¿Te queda</span> <span class="text-gradient">una duda?</span>
+<section id="faq" class="relative scroll-mt-20 py-16 sm:py-20">
+	<div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,380px)_1fr]">
+		<div>
+			<h2 class="reveal denomination text-fg text-4xl font-extrabold sm:text-5xl" use:reveal>
+				Preguntas frecuentes.
 			</h2>
+			<p class="reveal text-fg-muted mt-5 text-[16px] leading-relaxed" use:reveal={{ delay: 80 }}>
+				¿Algo más? Escríbenos a
+				<a
+					href="mailto:{SITE.email}"
+					class="text-brand font-semibold underline-offset-4 hover:underline">{SITE.email}</a
+				>
+				y te respondemos.
+			</p>
 		</div>
 
-		<div class="mt-12 flex flex-col gap-3">
+		<ul class="divide-hair/[0.09] border-hair/[0.09] divide-y border-y">
 			{#each FAQ as item, i (item.q)}
-				<div
-					class="reveal bg-surface/60 overflow-hidden rounded-2xl border transition-colors duration-300 {openIndex ===
-					i
-						? 'border-brand/25'
-						: 'border-white/[0.08]'}"
-					use:reveal={{ delay: i * 70 }}
-				>
-					<button
-						class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover:bg-white/[0.02]"
-						onclick={() => toggle(i)}
-						aria-expanded={openIndex === i}
-					>
-						<span class="text-fg text-[15px] font-semibold">{item.q}</span>
-						<span
-							class="text-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-[transform,border-color,background-color] duration-300 ease-[var(--ease-out)] {openIndex ===
-							i
-								? 'border-brand/40 bg-brand/10'
-								: 'border-white/10'}"
-							style="transform:rotate({openIndex === i ? 0 : 45}deg)"
+				<li>
+					<h3>
+						<button
+							type="button"
+							class="text-fg flex w-full items-center justify-between gap-6 py-5 text-left text-[16px] font-semibold"
+							aria-expanded={open === i}
+							aria-controls="faq-{i}"
+							onclick={() => (open = open === i ? null : i)}
 						>
-							<Icon name="x" size={14} stroke={2.2} />
-						</span>
-					</button>
+							{item.q}
+							<span
+								class="text-fg-muted border-hair/[0.12] flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-transform duration-300 ease-[var(--ease-out)] {open ===
+								i
+									? 'rotate-45'
+									: ''}"
+								aria-hidden="true"
+							>
+								<svg
+									viewBox="0 0 24 24"
+									class="h-3.5 w-3.5"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.2"
+									stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg
+								>
+							</span>
+						</button>
+					</h3>
 					<div
-						class="grid transition-[grid-template-rows] duration-300 ease-[var(--ease-out-quint)]"
-						style="grid-template-rows:{openIndex === i ? '1fr' : '0fr'}"
+						id="faq-{i}"
+						class="grid transition-[grid-template-rows] duration-300 ease-[var(--ease-out)] {open ===
+						i
+							? 'grid-rows-[1fr]'
+							: 'grid-rows-[0fr]'}"
 					>
 						<div class="overflow-hidden">
-							<p class="px-5 pb-5 text-sm leading-relaxed text-fg-muted">{item.a}</p>
+							<p class="text-fg-muted max-w-2xl pb-6 text-[15px] leading-relaxed">{item.a}</p>
 						</div>
 					</div>
-				</div>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	</div>
 </section>

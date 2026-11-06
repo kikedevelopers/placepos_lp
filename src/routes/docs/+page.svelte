@@ -5,13 +5,15 @@
 	import DocsSidebar from '$lib/components/docs/DocsSidebar.svelte';
 	import DocsSection from '$lib/components/docs/DocsSection.svelte';
 	import DocsMap from '$lib/components/docs/DocsMap.svelte';
+	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+	import WhatsappButton from '$lib/components/WhatsappButton.svelte';
 	import { reveal } from '$lib/actions/reveal';
 	import { DOC_MODULES, DOC_GROUPS } from '$lib/data/docs';
 	import { SITE } from '$lib/data/site';
 
 	const pageTitle = `Documentación — ${SITE.name}`;
 	const pageUrl = `${SITE.domain}/docs`;
-	const pageDesc = `Cómo funciona ${SITE.name} por dentro: qué hace cada módulo, los conceptos que conviene entender y cómo se conectan entre sí.`;
+	const pageDesc = `Cómo funciona ${SITE.name} por dentro: facturación electrónica DIAN, agente de ventas con IA en WhatsApp y Telegram, punto de venta, inventario, caja, informes y cómo se conectan entre sí.`;
 
 	let activeId = $state(DOC_MODULES[0].id);
 	let menuOpen = $state(false);
@@ -62,13 +64,15 @@
 	<meta property="og:title" content={pageTitle} />
 	<meta property="og:description" content={pageDesc} />
 	<meta property="og:url" content={pageUrl} />
-	<meta property="og:image" content="{SITE.domain}/logo.png" />
+	<meta property="og:image" content="{SITE.domain}/og-placepos.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 	<meta property="og:locale" content="es_CO" />
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={pageTitle} />
 	<meta name="twitter:description" content={pageDesc} />
-	<meta name="twitter:image" content="{SITE.domain}/logo.png" />
+	<meta name="twitter:image" content="{SITE.domain}/og-placepos.jpg" />
 </svelte:head>
 
 <svelte:window
@@ -78,7 +82,7 @@
 />
 
 <!-- ═══ Header ═══ -->
-<header class="glass fixed inset-x-0 top-0 z-50 border-b border-white/[0.06]">
+<header class="glass fixed inset-x-0 top-0 z-50 border-b border-hair/[0.06]">
 	<div class="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 sm:px-6">
 		<div class="flex items-center gap-3">
 			<Logo />
@@ -87,6 +91,7 @@
 		</div>
 
 		<div class="flex items-center gap-2">
+			<ThemeToggle />
 			<a
 				href="{base}/"
 				class="text-fg-muted hover:text-fg hidden rounded-lg px-3 py-2 text-sm transition-colors duration-200 sm:block"
@@ -95,8 +100,7 @@
 			</a>
 			<a
 				href={SITE.downloads.windows}
-				class="hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out active:scale-[0.97] sm:inline-flex"
-				style="background:linear-gradient(135deg,#8b5cf6,#6366f1 55%,#22d3ee)"
+				class="bg-fg text-ink hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-transform duration-150 ease-out active:scale-[0.97] sm:inline-flex"
 			>
 				<Icon name="download" size={15} />
 				Descargar
@@ -106,7 +110,7 @@
 			<button
 				type="button"
 				onclick={() => (menuOpen = !menuOpen)}
-				class="text-fg-muted flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] transition-transform duration-150 ease-out active:scale-[0.97] lg:hidden"
+				class="text-fg-muted flex h-9 w-9 items-center justify-center rounded-lg border border-hair/10 bg-hair/[0.03] transition-transform duration-150 ease-out active:scale-[0.97] lg:hidden"
 				aria-label={menuOpen ? 'Cerrar índice' : 'Abrir índice'}
 				aria-expanded={menuOpen}
 			>
@@ -191,21 +195,21 @@
 				<div class="mt-6 flex flex-wrap items-center justify-center gap-3">
 					<a
 						href={SITE.downloads.windows}
-						class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition-transform duration-150 ease-out active:scale-[0.97]"
-						style="background:linear-gradient(135deg,#8b5cf6,#6366f1 55%,#22d3ee)"
+						class="bg-brand inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white transition-transform duration-150 ease-out active:scale-[0.97]"
 					>
 						<Icon name="download" size={16} />
 						Descargar para Windows
 					</a>
 					<a
 						href="{base}/#cta"
-						class="text-fg inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold transition-colors duration-200 hover:bg-white/[0.06]"
+						class="text-fg inline-flex items-center gap-2 rounded-xl border border-hair/10 bg-hair/[0.03] px-5 py-3 text-sm font-semibold transition-colors duration-200 hover:bg-hair/[0.06]"
 					>
 						Hablar con nosotros
 					</a>
 				</div>
 			</div>
 		</main>
+		<WhatsappButton />
 	</div>
 </div>
 

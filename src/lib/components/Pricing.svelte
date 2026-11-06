@@ -1,184 +1,153 @@
 <script lang="ts">
+	import { tilt } from '$lib/actions/tilt';
+	import Particles from './landing/Particles.svelte';
 	import { base } from '$app/paths';
 	import Icon from './Icon.svelte';
+	import RollingNumber from './landing/RollingNumber.svelte';
 	import { reveal } from '$lib/actions/reveal';
-	import { parallax } from '$lib/actions/parallax';
-	import { tilt } from '$lib/actions/tilt';
-	import { magnetic } from '$lib/actions/magnetic';
+	import { SITE } from '$lib/data/site';
 	import { PRICING, type PlanId } from '$lib/data/pricing';
-	import { session } from '$lib/stores/session.svelte';
-	import { buildPlans, dailyCost, formatCop } from '$lib/utils/pricing';
+	import { buildPlans, buildTiers, quoteHref, savingsPercent } from '$lib/utils/pricing';
 
 	const plans = buildPlans();
+	const tiers = buildTiers();
 
-	/**
-	 * A dónde lleva el botón de un plan.
-	 *
-	 * Para contratar hay que tener cuenta, así que quien no ha entrado va al
-	 * login (que ofrece registrarse) y quien ya entró va directo a su panel. El
-	 * plan elegido viaja en la URL para que, después de dar el rodeo, llegue al
-	 * plan que había escogido y no a una pantalla en blanco.
-	 */
-	const planHref = (id: PlanId): string =>
-		session.ready && session.isAuthenticated
-			? `${base}/panel?plan=${id}`
-			: `${base}/ingresar?plan=${id}`;
+	let period = $state<PlanId>('annual');
+	const plan = $derived(plans.find((p) => p.id === period) ?? plans[0]);
 </script>
 
-<section id="precios" class="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
-	<div class="pointer-events-none absolute inset-0 -z-10">
-		<div class="absolute top-1/4 left-1/2 -ml-48" use:parallax={{ speed: 0.3 }}>
-			<div
-				class="orb animate-drift h-96 w-96"
-				style="background:radial-gradient(circle,#7c5cff,transparent 65%);opacity:0.25"
-			></div>
-		</div>
-	</div>
-
-	<div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+<section id="precios" class="relative scroll-mt-20 pt-24 pb-12 sm:pt-28 sm:pb-16">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6">
 		<div class="mx-auto max-w-2xl text-center">
-			<span
-				class="reveal border-brand/30 bg-brand/10 text-brand inline-block rounded-full border px-3 py-1 text-xs font-semibold tracking-wider uppercase"
-				use:reveal
-			>
-				Precios sin letra menuda
-			</span>
-			<h2
-				class="reveal mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl"
-				use:reveal={{ delay: 80 }}
-			>
-				<span class="text-gradient-soft">Tu negocio completo</span><br />
-				<span class="text-gradient animate-gradient">desde {formatCop(dailyCost())} al día</span>
+			<h2 class="reveal denomination text-fg text-4xl font-extrabold sm:text-[3.2rem]" use:reveal>
+				Un plan para cada etapa de tu negocio.
 			</h2>
-			<p class="reveal text-fg-muted mx-auto mt-4 max-w-xl" use:reveal={{ delay: 140 }}>
-				Los dos planes traen exactamente lo mismo: todos los módulos, todas las actualizaciones,
-				todo tu equipo. La única diferencia es cuánto terminas pagando por lo mismo.
+			<p class="reveal text-fg-muted mt-5 text-[16.5px]" use:reveal={{ delay: 80 }}>
+				Empieza con {PRICING.trial_days} días de prueba sin tarjeta. La facturación electrónica y el agente
+				los activa nuestro equipo contigo.
 			</p>
 		</div>
 
-		<!-- `items-stretch`: las dos tarjetas miden lo mismo aunque una tenga un
-		     beneficio más, así los dos botones caen a la misma altura y la
-		     comparación no se lee como "a esta le falta algo". -->
-		<div class="mx-auto mt-14 grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
-			{#each plans as plan, i (plan.id)}
-				<article
-					class="reveal tilt-spot relative flex flex-col rounded-3xl p-7 transition-[background-color,border-color,box-shadow] duration-300 sm:p-8 {plan.highlighted
-						? 'border-brand/40 bg-surface shadow-glow border md:-mt-4 md:pb-10'
-						: 'card-hairline bg-surface/40 hover:border-line/80'}"
-					use:reveal={{ delay: i * 110 }}
-					use:tilt={{ max: plan.highlighted ? 3 : 3.5, scale: 1.01 }}
+		<div
+			class="reveal border-hair/[0.1] bg-surface mx-auto mt-10 flex w-fit items-center gap-1 rounded-full border p-1"
+			role="radiogroup"
+			aria-label="Forma de pago del plan Esencial"
+			use:reveal={{ delay: 120 }}
+		>
+			{#each plans as option (option.id)}
+				<button
+					type="button"
+					role="radio"
+					aria-checked={period === option.id}
+					class="flex items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-semibold transition-[background-color,color] duration-200 ease-[var(--ease-out)] {period ===
+					option.id
+						? 'bg-fg text-ink'
+						: 'text-fg-muted hover:text-fg'}"
+					onclick={() => (period = option.id)}
 				>
-					{#if plan.highlighted}
-						<!-- Resplandor propio: la tarjeta que queremos que gane también se ve
-						     como la que gana. -->
-						<div
-							class="pointer-events-none absolute -top-16 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full blur-3xl"
-							style="background:radial-gradient(circle,rgba(124,92,255,0.5),transparent 70%)"
-						></div>
+					{option.name}
+					{#if option.id === 'annual'}
+						<span class="bg-dian/15 text-dian rounded-full px-1.5 py-0.5 text-[10.5px] font-bold"
+							>−{savingsPercent()}%</span
+						>
 					{/if}
+				</button>
+			{/each}
+		</div>
 
-					{#if plan.badge}
-						<div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
-							<span
-								class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold whitespace-nowrap text-white shadow-lg"
-								style="background:linear-gradient(135deg,#8b5cf6,#6366f1 55%,#22d3ee)"
+		<div class="mt-12 grid gap-5 lg:grid-cols-3 lg:items-stretch">
+			{#each tiers as tier, i (tier.id)}
+				<article
+					class="reveal tilt-spot relative flex flex-col overflow-hidden rounded-[28px] border p-7 sm:p-8 {tier.highlighted
+						? 'bg-note note-glow text-note-fg border-transparent shadow-[var(--shadow-float)]'
+						: 'bg-surface border-hair/[0.1] shadow-[var(--shadow-sheet)]'}"
+					use:reveal={{ delay: i * 110 }}
+					use:tilt={{ max: 3, scale: 1.01 }}
+				>
+					{#if tier.highlighted}<Particles tone="light" density={1.2} />{/if}
+					<div class="relative flex items-center justify-between gap-3">
+						<h3 class="denomination text-2xl font-bold">{tier.name}</h3>
+						{#if tier.badge}
+							<span class="bg-note-fg text-note rounded-full px-2.5 py-1 text-[11px] font-bold"
+								>{tier.badge}</span
 							>
-								<Icon name="sparkles" size={13} />
-								{plan.badge}
-							</span>
-						</div>
-					{/if}
+						{/if}
+					</div>
+					<p class="relative mt-2 text-sm {tier.highlighted ? 'text-note-muted' : 'text-fg-muted'}">
+						{tier.kicker}
+					</p>
 
-					<div class="relative">
-						<h3 class="font-display text-fg text-xl font-bold {plan.badge ? 'mt-3' : ''}">
-							{plan.name}
-						</h3>
-						<p class="text-fg-faint mt-1 text-sm">{plan.kicker}</p>
-
-						<div class="mt-6 flex items-end gap-2">
-							<span
-								class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl {plan.highlighted
-									? 'text-gradient'
-									: 'text-fg-muted'}"
-							>
-								{plan.price}
-							</span>
-							<span class="text-fg-faint pb-1.5 text-sm">{plan.period}</span>
-						</div>
-
-						{#if plan.strikethrough}
-							<!-- El precio que el cliente NO va a pagar, junto al que sí. Es la
-							     comparación completa en una sola línea. -->
-							<p class="text-fg-faint mt-2 text-sm">
-								en vez de <s class="decoration-amber/70 decoration-2">{plan.strikethrough}</s> al mes
+					<div class="relative mt-7 min-h-[92px]">
+						{#if tier.priced}
+							<div class="flex items-end gap-2">
+								<RollingNumber
+									value={plan.price}
+									class="denomination text-fg text-5xl font-extrabold"
+								/>
+								<span class="text-fg-muted pb-1.5 text-sm">{plan.period}</span>
+							</div>
+							<p class="text-fg-faint mt-2 text-[13px]">
+								{#if plan.strikethrough}<s class="mr-1.5">{plan.strikethrough}</s
+									>{/if}{plan.billing_note}
+							</p>
+						{:else}
+							<p class="denomination text-4xl font-extrabold">Cotizar</p>
+							<p class="mt-2 text-[13px] {tier.highlighted ? 'text-note-muted' : 'text-fg-faint'}">
+								Según tu negocio y tus sucursales.
 							</p>
 						{/if}
-
-						<p
-							class="mt-2 text-sm font-medium {plan.highlighted
-								? 'text-mint'
-								: 'text-fg-faint'}"
-						>
-							{plan.billing_note}
-						</p>
 					</div>
 
-					<ul class="relative mt-7 flex flex-1 flex-col gap-3.5">
-						{#each plan.features as feature (feature.text)}
-							<li class="flex items-start gap-3">
-								<span
-									class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full {feature.icon ===
-									'alert'
-										? 'bg-amber/15 text-amber'
-										: plan.highlighted
-											? 'bg-mint/15 text-mint'
-											: 'bg-white/[0.06] text-fg-faint'}"
-								>
-									<Icon name={feature.icon} size={12} />
-								</span>
-								<span
-									class="text-sm leading-relaxed {feature.icon === 'alert'
-										? 'text-amber/90 font-medium'
-										: 'text-fg-muted'}"
-								>
-									{feature.text}
-								</span>
+					<ul class="relative mt-7 flex-1 space-y-3 text-[14.5px]">
+						{#if tier.inherits}
+							<li class="flex items-center gap-2.5 font-semibold">
+								<Icon
+									name="layers"
+									size={16}
+									class={tier.highlighted ? 'text-note-fg' : 'text-brand'}
+								/>
+								{tier.inherits}
+							</li>
+						{/if}
+						{#each tier.includes as item (item)}
+							<li class="flex gap-2.5">
+								<Icon
+									name="check"
+									size={16}
+									stroke={2.4}
+									class="mt-0.5 shrink-0 {tier.highlighted ? 'text-dian' : 'text-dian'}"
+								/>
+								<span class={tier.highlighted ? 'text-note-fg' : 'text-fg'}>{item}</span>
 							</li>
 						{/each}
 					</ul>
 
-					<a
-						href={planHref(plan.id)}
-						use:magnetic={{ strength: 0.25 }}
-						class="relative mt-8 inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3.5 text-base font-semibold transition-[background-color,box-shadow] duration-200 active:scale-[0.98] {plan.highlighted
-							? 'hover:shadow-glow sheen text-white'
-							: 'text-fg border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08]'}"
-						style={plan.highlighted
-							? 'background:linear-gradient(135deg,#8b5cf6,#6366f1 55%,#22d3ee)'
-							: ''}
-					>
-						{plan.cta}
-						{#if plan.highlighted}
-							<Icon name="arrow" size={16} />
-						{/if}
-					</a>
+					{#if tier.priced}
+						<a
+							href="{base}/registro"
+							class="sheen bg-fg text-ink relative mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full text-[15px] font-semibold transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
+						>
+							{tier.cta}
+							<Icon name="arrow" size={16} stroke={2} />
+						</a>
+					{:else}
+						<a
+							href={quoteHref(SITE.email, tier.id)}
+							class="relative mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full text-[15px] font-semibold transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97] {tier.highlighted
+								? 'bg-note-fg text-note'
+								: 'text-fg border-hair/[0.16] hover:bg-hair/[0.04] border'}"
+						>
+							{tier.cta}
+							<Icon name="mail" size={16} />
+						</a>
+					{/if}
 				</article>
 			{/each}
 		</div>
 
-		<!-- El riesgo, invertido: lo último que se lee antes de decidir es que
-		     decidir no cuesta nada. -->
-		<div class="reveal mx-auto mt-10 max-w-2xl text-center" use:reveal={{ delay: 220 }}>
-			<p class="text-fg-muted text-sm">
-				<span class="text-fg font-semibold"
-					>Los dos empiezan con {PRICING.trial_days} días gratis.</span
-				>
-				Sin tarjeta y sin datos de pago: instalas, lo usas con tu negocio real y decides después.
-			</p>
-			<p class="text-fg-faint mt-3 text-xs">
-				Precios en pesos colombianos, por negocio. ¿Tienes más de una sede? Cada sucursal adicional
-				se cotiza aparte.
-			</p>
-		</div>
+		<p class="text-fg-faint mx-auto mt-8 max-w-2xl text-center text-[13px]">
+			Precios en pesos colombianos por negocio. Cada sucursal adicional se cotiza aparte. Usuarios y
+			productos sin límite en todos los planes.
+		</p>
 	</div>
 </section>

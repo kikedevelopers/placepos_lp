@@ -33,7 +33,7 @@
 	use:tilt
 	onclick={() => onselect?.(product)}
 	aria-label="Ver detalle de {product.name}"
-	class="tilt-spot group flex h-[330px] w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white text-left transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_18px_50px_-24px_rgba(24,24,40,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+	class="tilt-spot group focus-visible:ring-brand/50 flex h-[330px] w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white text-left transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_18px_50px_-24px_rgba(24,24,40,0.3)] focus-visible:ring-2 focus-visible:outline-none"
 	class:is-out={product.out_of_stock}
 >
 	<!-- Imagen (altura fija → la tarjeta mide siempre lo mismo) -->
@@ -41,8 +41,7 @@
 		{#if imageUrl && !imgFailed}
 			{#if !imgLoaded}
 				<div class="absolute inset-0 grid place-items-center">
-					<span
-						class="h-5 w-5 animate-spin rounded-full border-2 border-zinc-200 border-t-brand"
+					<span class="border-t-brand h-5 w-5 animate-spin rounded-full border-2 border-zinc-200"
 					></span>
 				</div>
 			{/if}
@@ -62,25 +61,36 @@
 			<div
 				class="absolute inset-0 grid place-items-center bg-gradient-to-br from-zinc-100 to-zinc-200/60 text-zinc-300"
 			>
-				<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>
+				<svg
+					width="34"
+					height="34"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.4"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="9" cy="9" r="2" /><path
+						d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"
+					/>
 				</svg>
 			</div>
 		{/if}
 
 		{#if showCategory && product.category}
 			<span
-				class="absolute left-2.5 top-2.5 rounded-full border border-zinc-200/70 bg-white/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-zinc-500 backdrop-blur"
+				class="absolute top-2.5 left-2.5 rounded-full border border-zinc-200/70 bg-white/85 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-zinc-500 uppercase backdrop-blur"
 			>
 				{product.category}
 			</span>
 		{/if}
-
 	</div>
 
 	{#if product.out_of_stock}
 		<span
-			class="pointer-events-none absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-zinc-900/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur"
+			class="pointer-events-none absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-zinc-900/85 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white uppercase backdrop-blur"
 		>
 			<span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
 			Fuera de stock
@@ -89,19 +99,19 @@
 
 	<!-- Cuerpo: nombre secundario arriba, PRECIO protagonista abajo -->
 	<div class="flex min-h-0 flex-1 flex-col justify-between p-4">
-		<h3 class="line-clamp-2 text-[13px] font-medium leading-snug text-zinc-600">
+		<h3 class="line-clamp-2 text-[13px] leading-snug font-medium text-zinc-600">
 			{product.name}
 		</h3>
 
 		<div class="mt-auto">
 			{#if lead}
 				{#if hasRange}
-					<p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
-						Desde
-					</p>
+					<p class="text-[10px] font-semibold tracking-[0.14em] text-zinc-400 uppercase">Desde</p>
 				{/if}
 				<p class="flex items-baseline gap-1.5">
-					<span class="price-lead text-[26px] font-extrabold leading-none tracking-tight text-zinc-900">
+					<span
+						class="price-lead text-[26px] leading-none font-extrabold tracking-tight text-zinc-900"
+					>
 						{formatCop(lead.price)}
 					</span>
 					{#if lead.name && lead.name !== 'Precio'}

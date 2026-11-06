@@ -4,142 +4,143 @@
 	import { cubicOut } from 'svelte/easing';
 	import Logo from './Logo.svelte';
 	import Icon from './Icon.svelte';
-	import { magnetic } from '$lib/actions/magnetic';
+	import ThemeToggle from './ThemeToggle.svelte';
 	import { session } from '$lib/stores/session.svelte';
+	import { NAV_LINKS, SITE } from '$lib/data/site';
 
 	let scrolled = $state(false);
 	let open = $state(false);
 
-	// Quien ya entró no necesita que le ofrezcan iniciar sesión: el mismo botón
-	// lo lleva a su cuenta. Hasta que la sesión se lee (`ready`) se muestra la
-	// versión de invitado, que es la correcta para la inmensa mayoría de visitas
-	// y evita el parpadeo de un "Mi cuenta" que desaparece.
-	const accountLink = $derived(
+	// Quien ya entró va a su cuenta; hasta leer la sesión se muestra la versión
+	// de invitado (la correcta para casi todas las visitas, sin parpadeo).
+	const account_link = $derived(
 		session.ready && session.isAuthenticated
 			? { href: `${base}/panel`, label: 'Mi cuenta' }
-			: { href: `${base}/ingresar`, label: 'Iniciar sesión' }
+			: { href: `${base}/ingresar`, label: 'Ingresar' }
 	);
 
-	// `/docs` es una página aparte y va con `base` para no romperse cuando el
-	// sitio se sirve bajo un subdirectorio. El resto son anclas de esta página.
-	const links = [
-		{ href: '#features', label: 'Funciones' },
-		{ href: '#how', label: 'Cómo funciona' },
-		{ href: '#testimonios', label: 'Clientes' },
-		{ href: '#precios', label: 'Precios' },
-		{ href: `${base}/docs`, label: 'Documentación' },
-		{ href: '#faq', label: 'Preguntas' }
-	];
-
-	function onScroll() {
-		scrolled = window.scrollY > 16;
-	}
+	const links = [...NAV_LINKS, { href: `${base}/docs`, label: 'Documentación' }];
 
 	$effect(() => {
-		onScroll();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
+		const on_scroll = () => (scrolled = window.scrollY > 24);
+		on_scroll();
+		window.addEventListener('scroll', on_scroll, { passive: true });
+		return () => window.removeEventListener('scroll', on_scroll);
 	});
 </script>
 
-<header
-	class="fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[var(--ease-out)]"
-	class:py-3={!scrolled}
-	class:py-2={scrolled}
->
-	<div class="mx-auto max-w-7xl px-4 sm:px-6">
+<header class="fixed inset-x-0 top-0 z-50">
+	<!-- Tira de seguridad: microtexto con datos reales del producto. Se repliega
+	     al hacer scroll para dejarle el espacio al contenido. -->
+	<div
+		class="bg-note text-note-muted overflow-hidden transition-[height,opacity] duration-500 ease-[var(--ease-out)] {scrolled
+			? 'h-0 opacity-0'
+			: 'h-7 opacity-100'}"
+		aria-hidden="true"
+	>
+		<div class="marquee-track animate-marquee flex h-7 w-max items-center gap-10 whitespace-nowrap">
+			{#each [0, 1] as copy (copy)}
+				<div class="flex items-center gap-10 pr-10">
+					<span class="microtext">Facturación electrónica validada por la DIAN</span>
+					<span class="microtext text-note-fg/60">✦</span>
+					<span class="microtext">Agente de ventas en WhatsApp y Telegram</span>
+					<span class="microtext text-note-fg/60">✦</span>
+					<span class="microtext">Inventario · Caja · Informes en tiempo real</span>
+					<span class="microtext text-note-fg/60">✦</span>
+					<span class="microtext">{SITE.ctaPrimary} · sin tarjeta</span>
+					<span class="microtext text-note-fg/60">✦</span>
+					<span class="microtext">Windows · Web</span>
+					<span class="microtext text-note-fg/60">✦</span>
+				</div>
+			{/each}
+		</div>
+	</div>
+
+	<div
+		class="border-b transition-[background-color,border-color,box-shadow] duration-500 ease-[var(--ease-out)] {scrolled
+			? 'glass border-hair/[0.08] shadow-[var(--shadow-sheet)]'
+			: 'border-transparent bg-transparent'}"
+	>
 		<nav
-			class="flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 ease-[var(--ease-out)] sm:px-5"
-			class:glass={scrolled}
-			style={scrolled ? 'box-shadow:var(--shadow-float)' : ''}
+			class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
+			aria-label="Principal"
 		>
 			<Logo />
 
-			<ul class="hidden items-center gap-0.5 md:flex">
+			<ul class="hidden items-center gap-1 lg:flex">
 				{#each links as link (link.href)}
 					<li>
 						<a
 							href={link.href}
-							class="text-fg-muted hover:text-fg group relative rounded-lg px-2.5 py-2 text-sm whitespace-nowrap transition-colors duration-200 lg:px-3"
+							class="text-fg-muted hover:text-fg rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors duration-150"
 						>
 							{link.label}
-							<!-- Subrayado que crece desde el centro: un detalle que se nota en
-							     el agregado, no de uno en uno. -->
-							<span
-								class="absolute inset-x-2.5 bottom-1 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-[var(--color-brand)] to-transparent transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-x-100 lg:inset-x-3"
-							></span>
 						</a>
 					</li>
 				{/each}
 			</ul>
 
-			<div class="hidden items-center gap-2 md:flex">
+			<div class="flex items-center gap-2">
+				<ThemeToggle />
 				<a
-					href={accountLink.href}
-					class="text-fg-muted hover:text-fg rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors duration-200"
+					href={account_link.href}
+					class="text-fg-muted hover:text-fg hidden rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors duration-150 sm:inline-flex"
 				>
-					{accountLink.label}
+					{account_link.label}
 				</a>
 				<a
-					href="#cta"
-					use:magnetic={{ strength: 0.3 }}
-					class="group bg-fg text-ink sheen relative inline-flex items-center gap-1.5 overflow-hidden rounded-lg px-4 py-2 text-sm font-semibold active:scale-[0.97]"
+					href="{base}/registro"
+					class="sheen bg-fg text-ink hidden h-9 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97] sm:inline-flex"
 				>
-					Comienza YA!
-					<Icon
-						name="arrow"
-						size={15}
-						class="transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
-					/>
+					Prueba gratis
+					<Icon name="arrow" size={15} stroke={2} />
 				</a>
+				<button
+					type="button"
+					class="text-fg border-hair/[0.1] inline-flex h-9 w-9 items-center justify-center rounded-full border lg:hidden"
+					aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+					aria-expanded={open}
+					aria-controls="menu-movil"
+					onclick={() => (open = !open)}
+				>
+					<Icon name={open ? 'x' : 'menu'} size={18} />
+				</button>
 			</div>
-
-			<!-- Mobile toggle -->
-			<button
-				class="text-fg inline-flex h-10 w-10 items-center justify-center rounded-lg transition-transform duration-150 active:scale-90 md:hidden"
-				onclick={() => (open = !open)}
-				aria-label="Menú"
-				aria-expanded={open}
-			>
-				<Icon name={open ? 'x' : 'menu'} size={22} />
-			</button>
 		</nav>
 
-		<!-- Mobile menu -->
 		{#if open}
 			<div
-				class="glass mt-2 overflow-hidden rounded-2xl p-3 md:hidden"
-				style="box-shadow:var(--shadow-float)"
+				id="menu-movil"
+				class="border-hair/[0.07] border-t lg:hidden"
 				transition:slide={{ duration: 260, easing: cubicOut }}
 			>
-				<ul class="flex flex-col">
+				<ul class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
 					{#each links as link (link.href)}
 						<li>
 							<a
 								href={link.href}
+								class="text-fg hover:bg-hair/[0.04] block rounded-lg px-3 py-2.5 text-[15px] font-medium"
 								onclick={() => (open = false)}
-								class="text-fg-muted hover:text-fg block rounded-lg px-3 py-3 text-sm transition-colors hover:bg-white/5"
 							>
 								{link.label}
 							</a>
 						</li>
 					{/each}
+					<li class="mt-2 flex gap-2">
+						<a
+							href={account_link.href}
+							class="text-fg border-hair/[0.12] flex-1 rounded-full border px-4 py-2.5 text-center text-sm font-semibold"
+						>
+							{account_link.label}
+						</a>
+						<a
+							href="{base}/registro"
+							class="bg-fg text-ink flex-1 rounded-full px-4 py-2.5 text-center text-sm font-semibold"
+						>
+							Prueba gratis
+						</a>
+					</li>
 				</ul>
-				<a
-					href={accountLink.href}
-					onclick={() => (open = false)}
-					class="text-fg-muted hover:text-fg mt-1 block rounded-lg px-3 py-3 text-sm transition-colors hover:bg-white/5"
-				>
-					{accountLink.label}
-				</a>
-				<a
-					href="#cta"
-					onclick={() => (open = false)}
-					class="bg-fg text-ink mt-2 flex items-center justify-center gap-1.5 rounded-lg px-4 py-3 text-sm font-semibold transition-transform duration-150 active:scale-[0.97]"
-				>
-					Comienza YA!
-					<Icon name="arrow" size={15} />
-				</a>
 			</div>
 		{/if}
 	</div>

@@ -20,7 +20,7 @@
 	<header class="reveal" use:reveal={{ threshold: 0.05 }}>
 		<div class="flex items-center gap-3">
 			<span
-				class="text-brand flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]"
+				class="text-brand border-hair/10 bg-hair/[0.04] flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border"
 			>
 				<Icon name={mod.icon} size={20} />
 			</span>
@@ -65,7 +65,7 @@
 					<p class="text-fg-muted mt-2 text-[14px] leading-relaxed">{concept.desc}</p>
 					{#if concept.example}
 						<p
-							class="border-brand/60 text-fg-muted mt-3 whitespace-pre-line rounded-lg border-l-2 bg-white/[0.03] px-4 py-3 font-mono text-[12.5px] leading-relaxed"
+							class="text-fg-muted bg-hair/[0.04] mt-3 rounded-lg border border-hair/[0.08] px-4 py-3 font-mono text-[12.5px] leading-relaxed whitespace-pre-line"
 						>
 							{concept.example}
 						</p>

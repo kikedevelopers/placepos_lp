@@ -10,7 +10,7 @@
 
 <a href="#top" class="group flex items-center gap-2.5" aria-label="PlacePos — inicio">
 	<span
-		class="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] shadow-[0_8px_24px_-8px_rgba(124,92,255,0.55)] ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-105"
+		class="ring-hair/10 relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] shadow-[0_8px_24px_-8px_rgba(124,92,255,0.55)] ring-1 transition-transform duration-300 group-hover:scale-105"
 		style="width:{size}px;height:{size}px"
 	>
 		<img
@@ -24,7 +24,7 @@
 		/>
 	</span>
 	{#if withText}
-		<span class="font-display text-[1.05rem] font-bold tracking-tight text-fg">
+		<span class="font-display text-fg text-[1.05rem] font-bold tracking-tight">
 			Place<span class="text-brand">Pos</span>
 		</span>
 	{/if}

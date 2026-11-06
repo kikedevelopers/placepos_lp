@@ -140,7 +140,7 @@
 		good: 'border-mint/30 bg-mint/10 text-mint',
 		warn: 'border-amber/30 bg-amber/10 text-amber',
 		bad: 'border-amber/40 bg-amber/15 text-amber',
-		neutral: 'border-line bg-white/[0.04] text-fg-muted'
+		neutral: 'border-line bg-hair/[0.04] text-fg-muted'
 	};
 
 	// El plan llega por la URL (desde precios) o, si dio el rodeo registro →
@@ -605,7 +605,7 @@
 							{:else if view.action}
 								<a
 									href="#planes"
-									class="text-fg inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-white/[0.1]"
+									class="text-fg inline-flex items-center justify-center gap-2 rounded-xl border border-hair/[0.12] bg-hair/[0.06] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-hair/[0.1]"
 								>
 									{view.action === 'reactivate' ? 'Reactivar mi plan' : 'Elegir un plan'}
 									<Icon name="arrow" size={15} />
@@ -619,7 +619,7 @@
 									type="button"
 									onclick={cancelPending}
 									disabled={busy}
-									class="text-fg-muted hover:text-fg inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] px-4 py-2.5 text-sm font-medium transition-colors duration-200 hover:bg-white/[0.04] disabled:cursor-not-allowed disabled:opacity-50"
+									class="text-fg-muted hover:text-fg inline-flex items-center justify-center gap-2 rounded-xl border border-hair/[0.1] px-4 py-2.5 text-sm font-medium transition-colors duration-200 hover:bg-hair/[0.04] disabled:cursor-not-allowed disabled:opacity-50"
 								>
 									{#if changing === 'free'}
 										<span
@@ -808,8 +808,8 @@
 								class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] disabled:cursor-not-allowed {enabled
 									? primary
 										? 'text-fg border-brand/40 bg-brand/15 hover:bg-brand/25 border'
-										: 'text-fg border border-white/[0.12] bg-white/[0.06] hover:bg-white/[0.1]'
-									: 'text-fg-faint border border-white/[0.07] bg-white/[0.02]'}"
+										: 'text-fg border border-hair/[0.12] bg-hair/[0.06] hover:bg-hair/[0.1]'
+									: 'text-fg-faint border border-hair/[0.07] bg-hair/[0.02]'}"
 							>
 								{#if changing === plan.id || checkingOut === plan.id}
 									<span
@@ -895,13 +895,13 @@
 							/>
 						</a>
 					</div>
-					<ul class="card-hairline bg-surface/40 mt-4 divide-y divide-white/[0.06] rounded-2xl">
+					<ul class="card-hairline bg-surface/40 mt-4 divide-y divide-hair/[0.06] rounded-2xl">
 						{#each recentPayments as payment (payment.reference)}
 							{@const pv = describePayment(payment)}
 							<li>
 								<a
 									href="{base}/panel/pagos#pago-{payment.reference}"
-									class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors duration-200 first:rounded-t-2xl last:rounded-b-2xl hover:bg-white/[0.025]"
+									class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors duration-200 first:rounded-t-2xl last:rounded-b-2xl hover:bg-hair/[0.025]"
 								>
 									<div class="min-w-0">
 										<p class="text-fg text-sm font-semibold">
@@ -959,7 +959,7 @@
 					<button
 						type="button"
 						onclick={() => (confirming = null)}
-						class="text-fg-muted hover:text-fg -mt-1 -mr-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-white/5"
+						class="text-fg-muted hover:text-fg -mt-1 -mr-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-hair/5"
 						aria-label="Cerrar"
 					>
 						<Icon name="x" size={18} />
@@ -1002,7 +1002,7 @@
 					<button
 						type="button"
 						onclick={() => (confirming = null)}
-						class="text-fg-muted hover:text-fg inline-flex items-center justify-center rounded-xl border border-white/[0.1] px-4 py-2.5 text-sm font-medium transition-colors duration-200 hover:bg-white/[0.04]"
+						class="text-fg-muted hover:text-fg inline-flex items-center justify-center rounded-xl border border-hair/[0.1] px-4 py-2.5 text-sm font-medium transition-colors duration-200 hover:bg-hair/[0.04]"
 					>
 						Ahora no
 					</button>
@@ -1049,7 +1049,7 @@
 					<button
 						type="button"
 						onclick={() => (branchesOpen = false)}
-						class="text-fg-muted hover:text-fg inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-white/5"
+						class="text-fg-muted hover:text-fg inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-hair/5"
 						aria-label="Cerrar"
 					>
 						<Icon name="x" size={18} />
@@ -1070,10 +1070,10 @@
 						<ul class="space-y-2.5">
 							{#each branches as branch (branch.id)}
 								<li
-									class="border-line/60 flex items-center gap-3 rounded-xl border bg-white/[0.02] px-4 py-3"
+									class="border-line/60 flex items-center gap-3 rounded-xl border bg-hair/[0.02] px-4 py-3"
 								>
 									<span
-										class="text-brand flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]"
+										class="text-brand flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hair/10 bg-hair/[0.04]"
 									>
 										<Icon name="building" size={16} />
 									</span>

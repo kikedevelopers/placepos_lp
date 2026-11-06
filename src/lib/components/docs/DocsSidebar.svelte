@@ -32,8 +32,8 @@
 		aria-current={activeId === 'mapa' ? 'true' : undefined}
 		class="mb-6 flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors duration-200
 			{activeId === 'mapa'
-			? 'text-fg bg-white/[0.06]'
-			: 'text-fg-muted hover:text-fg hover:bg-white/[0.03]'}"
+			? 'text-fg bg-hair/[0.06]'
+			: 'text-fg-muted hover:text-fg hover:bg-hair/[0.03]'}"
 	>
 		<span class={activeId === 'mapa' ? 'text-brand' : 'text-fg-faint'}>
 			<Icon name="layers" size={15} />
@@ -57,8 +57,8 @@
 								aria-current={activeId === mod.id ? 'true' : undefined}
 								class="group flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors duration-200
 									{activeId === mod.id
-									? 'text-fg bg-white/[0.06]'
-									: 'text-fg-muted hover:text-fg hover:bg-white/[0.03]'}"
+									? 'text-fg bg-hair/[0.06]'
+									: 'text-fg-muted hover:text-fg hover:bg-hair/[0.03]'}"
 							>
 								<span
 									class="transition-colors duration-200 {activeId === mod.id
