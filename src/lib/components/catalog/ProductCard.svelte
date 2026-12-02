@@ -51,7 +51,7 @@
 		class="focus-visible:ring-brand/50 flex h-full w-full cursor-pointer flex-col rounded-2xl text-left focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
 	>
 		<!-- Imagen (altura fija → la tarjeta mide siempre lo mismo) -->
-		<div class="media relative h-[184px] shrink-0 overflow-hidden bg-zinc-100">
+		<div class="media relative h-[184px] shrink-0 overflow-hidden bg-zinc-50">
 			{#if imageUrl && !imgFailed}
 				{#if !imgLoaded}
 					<div class="absolute inset-0 grid place-items-center">
@@ -66,7 +66,7 @@
 					decoding="async"
 					onload={() => (imgLoaded = true)}
 					onerror={() => (imgFailed = true)}
-					class="h-full w-full object-cover transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover:scale-[1.04]"
+					class="h-full w-full object-contain p-3 mix-blend-multiply transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover:scale-[1.04]"
 					class:opacity-0={!imgLoaded}
 					class:opacity-100={imgLoaded}
 				/>

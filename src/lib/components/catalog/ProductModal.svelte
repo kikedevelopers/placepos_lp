@@ -74,7 +74,10 @@
 		</button>
 
 		<!-- Imagen / placeholder (mismo tratamiento del POS) -->
-		<div class="media relative h-56 shrink-0 overflow-hidden" class:is-out={product.out_of_stock}>
+		<div
+			class="media relative h-56 shrink-0 overflow-hidden bg-gradient-to-b from-zinc-50 to-zinc-100/70"
+			class:is-out={product.out_of_stock}
+		>
 			{#if imageUrl && !imgFailed}
 				{#if !imgLoaded}
 					<div class="absolute inset-0 grid place-items-center bg-zinc-100">
@@ -88,7 +91,7 @@
 					decoding="async"
 					onload={() => (imgLoaded = true)}
 					onerror={() => (imgFailed = true)}
-					class="h-full w-full object-cover transition-opacity duration-500"
+					class="h-full w-full object-contain px-8 pt-12 pb-5 mix-blend-multiply transition-opacity duration-500"
 					class:opacity-0={!imgLoaded}
 					class:opacity-100={imgLoaded}
 				/>
