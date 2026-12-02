@@ -2,10 +2,16 @@
 	import { fade, scale } from 'svelte/transition';
 	import { formatCop } from '$lib/utils/pricing';
 	import { catalogImageSrc, type CatalogProduct } from '$lib/api/catalog';
+	import WhatsappIcon from '$lib/components/WhatsappIcon.svelte';
 
 	// Detalle del producto. Espejo de la ventana del POS, pero con datos PÚBLICOS:
 	// imagen, nombre, precio(s) y descripción. Jamás stock/costo/margen.
-	let { product, onclose }: { product: CatalogProduct; onclose: () => void } = $props();
+	// `whatsapp_href`: preguntar por este producto; null = el negocio no activó WhatsApp.
+	let {
+		product,
+		onclose,
+		whatsapp_href = null
+	}: { product: CatalogProduct; onclose: () => void; whatsapp_href?: string | null } = $props();
 
 	const imageUrl = $derived(catalogImageSrc(product.image_url));
 	const sorted = $derived([...product.prices].sort((a, b) => a.price - b.price));
@@ -206,10 +212,40 @@
 				{/if}
 			</div>
 		</div>
+
+		{#if whatsapp_href}
+			<!-- Acción principal del detalle: fija al pie, fuera del scroll. -->
+			<div class="shrink-0 border-t border-zinc-100 bg-white p-4">
+				<a
+					href={whatsapp_href}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-testid="product-modal-whatsapp"
+					class="wa-cta flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] text-[15px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(18,140,74,0.8)] focus-visible:ring-2 focus-visible:ring-[#128C4A] focus-visible:ring-offset-2 focus-visible:outline-none"
+				>
+					<WhatsappIcon size={20} />
+					{product.out_of_stock ? 'Preguntar cuándo vuelve' : 'Preguntar por WhatsApp'}
+				</a>
+			</div>
+		{/if}
 	</div>
 </div>
 
 <style>
+	.wa-cta {
+		transition:
+			background-color 180ms ease,
+			transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	.wa-cta:active {
+		transform: scale(0.98);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.wa-cta:hover {
+			background-color: #1ebe5a;
+		}
+	}
+
 	/* Fuera de stock: imagen del detalle en gris para reforzar "no disponible". */
 	.media.is-out {
 		filter: grayscale(1);

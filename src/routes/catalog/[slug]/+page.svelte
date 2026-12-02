@@ -5,7 +5,9 @@
 
 	import {
 		catalogImageSrc,
+		catalogWhatsappHref,
 		getCatalog,
+		productWhatsappHref,
 		groupProductsByCategory,
 		type Catalog
 	} from '$lib/api/catalog';
@@ -16,6 +18,7 @@
 	import ProductGrid from '$lib/components/catalog/ProductGrid.svelte';
 	import CategoryNav from '$lib/components/catalog/CategoryNav.svelte';
 	import ProductModal from '$lib/components/catalog/ProductModal.svelte';
+	import WhatsappButton from '$lib/components/WhatsappButton.svelte';
 	import type { CatalogProduct } from '$lib/api/catalog';
 
 	let catalog = $state<Catalog | null>(null);
@@ -38,6 +41,11 @@
 		);
 	});
 
+	// Botón flotante de WhatsApp: solo si el negocio lo activó (el API manda el número).
+	const whatsapp_href = $derived(catalog ? catalogWhatsappHref(catalog.business) : null);
+	// Preguntar por un producto concreto: mismo gate (sin número no hay botón).
+	const whatsapp_href_for = (product: CatalogProduct): string | null =>
+		catalog ? productWhatsappHref(catalog.business, product) : null;
 	const coverSrc = $derived(catalog ? catalogImageSrc(catalog.business.cover_image_url) : null);
 	const grouped = $derived(catalog?.business.group_by_category ?? false);
 	const groups = $derived(grouped ? groupProductsByCategory(filtered) : []);
@@ -54,8 +62,7 @@
 			if (err instanceof ApiError && err.status === 404) {
 				notFound = true;
 			} else {
-				loadError =
-					err instanceof ApiError ? err.message : 'No pudimos cargar el catálogo.';
+				loadError = err instanceof ApiError ? err.message : 'No pudimos cargar el catálogo.';
 			}
 		} finally {
 			loading = false;
@@ -109,7 +116,7 @@
 <div class="catalog min-h-screen bg-zinc-50 text-zinc-900">
 	{#if loading}
 		<!-- CARGA: hero tenue + grid de esqueletos -->
-		<div class="mx-auto max-w-7xl px-5 pb-24 pt-16 sm:px-8">
+		<div class="mx-auto max-w-7xl px-5 pt-16 pb-24 sm:px-8">
 			<div class="mb-10 space-y-3">
 				<div class="h-3 w-24 animate-pulse rounded-full bg-zinc-200"></div>
 				<div class="h-10 w-72 animate-pulse rounded-xl bg-zinc-200"></div>
@@ -128,21 +135,25 @@
 				{/each}
 			</div>
 			<div class="mt-12 flex items-center justify-center gap-2 text-sm text-zinc-500">
-				<span class="h-4 w-4 animate-spin rounded-full border-2 border-zinc-200 border-t-brand"
+				<span class="border-t-brand h-4 w-4 animate-spin rounded-full border-2 border-zinc-200"
 				></span>
 				Cargando catálogo…
 			</div>
 		</div>
 	{:else if notFound}
 		<!-- NO ENCONTRADO / NO PUBLICADO -->
-		<div class="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-6 text-center">
-			<div class="mb-6 grid h-16 w-16 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-400">
+		<div
+			class="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-6 text-center"
+		>
+			<div
+				class="mb-6 grid h-16 w-16 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-400"
+			>
 				<Icon name="boxes" size={30} />
 			</div>
 			<h1 class="font-display text-2xl font-bold text-zinc-900">Catálogo no disponible</h1>
 			<p class="mt-3 max-w-sm text-sm leading-relaxed text-zinc-500">
-				Este catálogo no existe o su negocio aún no lo ha publicado. Verifica el enlace con
-				quien te lo compartió.
+				Este catálogo no existe o su negocio aún no lo ha publicado. Verifica el enlace con quien te
+				lo compartió.
 			</p>
 			<a
 				href="{base}/"
@@ -153,15 +164,19 @@
 		</div>
 	{:else if loadError}
 		<!-- ERROR con reintento -->
-		<div class="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-6 text-center">
-			<div class="mb-6 grid h-16 w-16 place-items-center rounded-2xl border border-amber/40 bg-amber/5 text-amber">
+		<div
+			class="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-6 text-center"
+		>
+			<div
+				class="border-amber/40 bg-amber/5 text-amber mb-6 grid h-16 w-16 place-items-center rounded-2xl border"
+			>
 				<Icon name="alert" size={30} />
 			</div>
 			<h1 class="font-display text-2xl font-bold text-zinc-900">No pudimos cargar el catálogo</h1>
 			<p class="mt-3 max-w-sm text-sm leading-relaxed text-zinc-500">{loadError}</p>
 			<button
 				onclick={load}
-				class="sheen mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-transform active:scale-[0.97]"
+				class="sheen bg-brand mt-8 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-transform active:scale-[0.97]"
 			>
 				<Icon name="refresh" size={16} /> Reintentar
 			</button>
@@ -184,16 +199,18 @@
 				></div>
 				<div
 					aria-hidden="true"
-					class="absolute inset-0 bg-gradient-to-br from-brand/20 via-transparent to-transparent mix-blend-overlay"
+					class="from-brand/20 absolute inset-0 bg-gradient-to-br via-transparent to-transparent mix-blend-overlay"
 				></div>
 				<div
-					class="relative mx-auto flex min-h-[300px] max-w-7xl flex-col justify-end px-5 pb-10 pt-28 sm:min-h-[420px] sm:px-8"
+					class="relative mx-auto flex min-h-[300px] max-w-7xl flex-col justify-end px-5 pt-28 pb-10 sm:min-h-[420px] sm:px-8"
 				>
 					<div class="reveal" use:reveal>
-						<p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
+						<p class="text-[11px] font-semibold tracking-[0.22em] text-white/80 uppercase">
 							Catálogo
 						</p>
-						<h1 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-white drop-shadow-sm sm:text-5xl">
+						<h1
+							class="font-display mt-2 text-4xl leading-tight font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl"
+						>
 							{catalog.business.name}
 						</h1>
 						<p class="mt-3 text-sm text-white/75">
@@ -211,12 +228,12 @@
 					class="pointer-events-none absolute inset-x-0 -top-40 h-80"
 					style="background: radial-gradient(60% 100% at 50% 100%, rgba(124,92,255,0.14), transparent 70%)"
 				></div>
-				<div class="relative mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8">
+				<div class="relative mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8">
 					<div class="reveal" use:reveal>
-						<p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand">
-							Catálogo
-						</p>
-						<h1 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-5xl">
+						<p class="text-brand text-[11px] font-semibold tracking-[0.22em] uppercase">Catálogo</p>
+						<h1
+							class="font-display mt-2 text-4xl leading-tight font-extrabold tracking-tight text-zinc-900 sm:text-5xl"
+						>
 							{catalog.business.name}
 						</h1>
 						<p class="mt-3 text-sm text-zinc-500">
@@ -232,26 +249,42 @@
 		<div class="sticky top-0 z-30 border-b border-zinc-200 bg-zinc-50/85 backdrop-blur">
 			<div class="mx-auto max-w-7xl px-5 py-3 sm:px-8">
 				<div class="relative">
-					<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400">
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+					<span class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400">
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg
+						>
 					</span>
 					<input
 						type="search"
 						bind:value={search}
 						placeholder="Buscar producto o categoría…"
-						class="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/20"
+						class="focus:border-brand/50 focus:ring-brand/20 w-full rounded-xl border border-zinc-200 bg-white py-2.5 pr-4 pl-10 text-sm text-zinc-900 placeholder:text-zinc-400 focus:ring-2 focus:outline-none"
 					/>
 				</div>
 			</div>
 			{#if showSidebar}
 				<div class="mx-auto max-w-7xl pb-2.5 lg:hidden">
-					<CategoryNav {groups} total={filtered.length} active={activeAnchor} variant="chips" onselect={goTo} />
+					<CategoryNav
+						{groups}
+						total={filtered.length}
+						active={activeAnchor}
+						variant="chips"
+						onselect={goTo}
+					/>
 				</div>
 			{/if}
 		</div>
 
 		<!-- CONTENIDO -->
-		<main class="mx-auto max-w-7xl px-5 pb-24 pt-8 sm:px-8">
+		<main class="mx-auto max-w-7xl px-5 pt-8 pb-24 sm:px-8">
 			{#if filtered.length === 0}
 				<div class="flex flex-col items-center justify-center py-28 text-center">
 					<Icon name="boxes" size={34} class="text-zinc-300" />
@@ -287,21 +320,34 @@
 									products={group.products}
 									showCategory={false}
 									onselect={(p) => (selected = p)}
+									{whatsapp_href_for}
 								/>
 							</section>
 						{/each}
 					</div>
 				</div>
 			{:else}
-				<ProductGrid products={filtered} onselect={(p) => (selected = p)} />
+				<ProductGrid products={filtered} onselect={(p) => (selected = p)} {whatsapp_href_for} />
 			{/if}
 		</main>
 
 		<Footer />
+
+		{#if whatsapp_href}
+			<WhatsappButton
+				href={whatsapp_href}
+				label="Escríbenos"
+				aria_label={`Escribir a ${catalog.business.name} por WhatsApp`}
+			/>
+		{/if}
 	{/if}
 
 	{#if selected}
-		<ProductModal product={selected} onclose={() => (selected = null)} />
+		<ProductModal
+			product={selected}
+			onclose={() => (selected = null)}
+			whatsapp_href={whatsapp_href_for(selected)}
+		/>
 	{/if}
 </div>
 

@@ -5,11 +5,14 @@
 	let {
 		products,
 		showCategory = true,
-		onselect
+		onselect,
+		whatsapp_href_for
 	}: {
 		products: CatalogProduct[];
 		showCategory?: boolean;
 		onselect?: (product: CatalogProduct) => void;
+		/** Enlace de WhatsApp por producto (null/ausente = sin botón). */
+		whatsapp_href_for?: (product: CatalogProduct) => string | null;
 	} = $props();
 </script>
 
@@ -26,7 +29,12 @@
 >
 	{#each products as product (product.id)}
 		<div class="cv-card">
-			<ProductCard {product} {showCategory} {onselect} />
+			<ProductCard
+				{product}
+				{showCategory}
+				{onselect}
+				whatsapp_href={whatsapp_href_for?.(product) ?? null}
+			/>
 		</div>
 	{/each}
 </div>

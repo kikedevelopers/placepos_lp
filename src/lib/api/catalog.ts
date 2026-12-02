@@ -1,5 +1,6 @@
 import { SITE } from '$lib/data/site';
 import { apiRequest } from './client';
+import { formatCop } from '$lib/utils/pricing';
 
 // ---------------------------------------------------------------------------
 // Catálogo público de un negocio (pos_api `GET /catalog/:slug`).
@@ -33,6 +34,11 @@ export interface CatalogBusiness {
 	group_by_category: boolean;
 	/** Ruta RELATIVA al API de la portada del hero, o null si no hay. */
 	cover_image_url: string | null;
+	/**
+	 * Número del botón flotante de WhatsApp (solo dígitos, con indicativo) o
+	 * null si el negocio no lo activó. Opcional: un API anterior no lo envía.
+	 */
+	whatsapp_number?: string | null;
 }
 
 export interface Catalog {
@@ -126,3 +132,58 @@ export const groupProductsByCategory = (products: CatalogProduct[]): CatalogCate
  */
 export const catalogImageSrc = (path: string | null): string | null =>
 	path ? `${SITE.apiUrl}${path}` : null;
+
+// ---------------------------------------------------------------------------
+// Botón flotante de WhatsApp del negocio.
+// ---------------------------------------------------------------------------
+
+/** El API ya entrega el número normalizado; aquí solo se acepta E.164 sin "+". */
+const WHATSAPP_NUMBER_PATTERN = /^[0-9]{8,15}$/;
+
+/** Mensaje con el que se abre el chat (el cliente puede editarlo antes de enviar). */
+export const catalogWhatsappMessage = (business_name: string): string =>
+	`Hola, vi el catálogo de ${business_name.trim()} y quiero hacer un pedido.`;
+
+/** Número de WhatsApp utilizable del negocio, o `null` si no activó el botón. */
+const businessWhatsappNumber = (business: CatalogBusiness): string | null => {
+	const number = (business.whatsapp_number ?? '').replace(/\D/g, '');
+	return WHATSAPP_NUMBER_PATTERN.test(number) ? number : null;
+};
+
+const waLink = (number: string, message: string): string =>
+	`https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+/**
+ * Enlace `wa.me` del botón flotante del catálogo, o `null` si el negocio no
+ * habilitó el botón (número ausente) o el número no es válido → no se pinta.
+ */
+export const catalogWhatsappHref = (business: CatalogBusiness): string | null => {
+	const number = businessWhatsappNumber(business);
+	return number ? waLink(number, catalogWhatsappMessage(business.name)) : null;
+};
+
+/**
+ * Mensaje para preguntar por UN producto. Lleva el nombre en negrita de
+ * WhatsApp (`*...*`) y el precio más bajo, para que el negocio identifique el
+ * ítem sin adivinar. Si está fuera de stock, pregunta cuándo vuelve.
+ */
+export const productWhatsappMessage = (business_name: string, product: CatalogProduct): string => {
+	const lowest = [...product.prices].sort((a, b) => a.price - b.price)[0];
+	const price_text = lowest ? ` (${formatCop(lowest.price)})` : '';
+	const question = product.out_of_stock
+		? '¿Cuándo vuelve a estar disponible?'
+		: '¿Está disponible?';
+	return `Hola, vi en el catálogo de ${business_name.trim()} este producto: *${product.name.trim()}*${price_text}. ${question}`;
+};
+
+/**
+ * Enlace `wa.me` para preguntar por un producto específico, o `null` si el
+ * negocio no activó el botón de WhatsApp (entonces la tarjeta no lo muestra).
+ */
+export const productWhatsappHref = (
+	business: CatalogBusiness,
+	product: CatalogProduct
+): string | null => {
+	const number = businessWhatsappNumber(business);
+	return number ? waLink(number, productWhatsappMessage(business.name, product)) : null;
+};
